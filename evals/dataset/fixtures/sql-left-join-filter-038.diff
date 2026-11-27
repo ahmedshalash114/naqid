@@ -1,0 +1,13 @@
+diff --git a/reports/patient_payments.sql b/reports/patient_payments.sql
+--- a/reports/patient_payments.sql
++++ b/reports/patient_payments.sql
+@@ -1,5 +1,8 @@
+ SELECT p.id,
+        p.last_name,
+-       0 AS total_paid
++       COALESCE(SUM(pay.amount), 0) AS total_paid
+ FROM patients p
++LEFT JOIN payments pay ON pay.patient_id = p.id
++WHERE pay.paid_on >= '2026-01-01'
++GROUP BY p.id, p.last_name
+ ORDER BY p.last_name;

@@ -1,0 +1,19 @@
+diff --git a/internal/logs/merge.go b/internal/logs/merge.go
+--- a/internal/logs/merge.go
++++ b/internal/logs/merge.go
+@@ -10,14 +10,13 @@
+ func Merge(paths []string, out io.Writer) error {
+ 	for _, p := range paths {
+ 		f, err := os.Open(p)
+ 		if err != nil {
+ 			return err
+ 		}
++		defer f.Close()
+ 		if _, err := io.Copy(out, f); err != nil {
+-			f.Close()
+ 			return err
+ 		}
+-		f.Close()
+ 	}
+ 	return nil
+ }

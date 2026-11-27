@@ -1,0 +1,9 @@
+diff --git a/src/main/java/com/acme/claims/TimelyFilingRule.java b/src/main/java/com/acme/claims/TimelyFilingRule.java
+--- a/src/main/java/com/acme/claims/TimelyFilingRule.java
++++ b/src/main/java/com/acme/claims/TimelyFilingRule.java
+@@ -14,3 +14,4 @@
+     public boolean isTimely(LocalDate dateOfService, LocalDate filedOn) {
+-        return true;
++        LocalDate deadline = dateOfService.plusDays(90);
++        return filedOn.isBefore(deadline);
+     }

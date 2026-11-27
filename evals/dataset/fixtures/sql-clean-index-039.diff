@@ -1,0 +1,7 @@
+diff --git a/db/migrations/V43__claims_patient_index.sql b/db/migrations/V43__claims_patient_index.sql
+new file mode 100644
+--- /dev/null
++++ b/db/migrations/V43__claims_patient_index.sql
+@@ -0,0 +1,2 @@
++CREATE INDEX idx_claims_patient_id
++    ON claims (patient_id);

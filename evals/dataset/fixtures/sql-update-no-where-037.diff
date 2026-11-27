@@ -1,0 +1,9 @@
+diff --git a/db/migrations/V42__deactivate_legacy_plans.sql b/db/migrations/V42__deactivate_legacy_plans.sql
+new file mode 100644
+--- /dev/null
++++ b/db/migrations/V42__deactivate_legacy_plans.sql
+@@ -0,0 +1,4 @@
++-- Deactivate legacy plans
++UPDATE insurance_plans
++SET active = 0,
++    deactivated_at = CURRENT_TIMESTAMP;

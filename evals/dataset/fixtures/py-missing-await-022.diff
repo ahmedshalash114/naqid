@@ -1,0 +1,10 @@
+diff --git a/app/orders/service.py b/app/orders/service.py
+--- a/app/orders/service.py
++++ b/app/orders/service.py
+@@ -14,4 +14,5 @@
+ async def place_order(order, repo, mailer):
+     await repo.save(order)
+-    logger.info("order %s saved", order.id)
++    mailer.send_confirmation(order)
++    logger.info("order %s saved and confirmed", order.id)
+     return order.id

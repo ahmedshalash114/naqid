@@ -1,0 +1,16 @@
+diff --git a/Controllers/StatementController.cs b/Controllers/StatementController.cs
+--- a/Controllers/StatementController.cs
++++ b/Controllers/StatementController.cs
+@@ -14,5 +14,12 @@
+         [Authorize(Roles = "Billing")]
+         public ActionResult Statement(int patientId)
+         {
+             return View(_statements.For(patientId));
+         }
++
++        [AllowAnonymous]
++        public FileResult Export(int patientId)
++        {
++            var pdf = _statements.RenderPdf(patientId);
++            return File(pdf, "application/pdf", "statement.pdf");
++        }

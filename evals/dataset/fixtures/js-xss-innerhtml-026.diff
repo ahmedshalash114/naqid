@@ -1,0 +1,10 @@
+diff --git a/src/ui/comments.js b/src/ui/comments.js
+--- a/src/ui/comments.js
++++ b/src/ui/comments.js
+@@ -11,5 +11,5 @@
+ function renderComment(container, comment) {
+   const item = document.createElement('li');
+-  item.textContent = comment.body;
++  item.innerHTML = '<b>' + comment.author + '</b>: ' + comment.body;
+   container.appendChild(item);
+ }

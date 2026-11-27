@@ -1,0 +1,9 @@
+diff --git a/Services/GreetingService.cs b/Services/GreetingService.cs
+--- a/Services/GreetingService.cs
++++ b/Services/GreetingService.cs
+@@ -9,4 +9,4 @@
+         public string Greeting(string name, int count)
+         {
+-            return string.Format("Hello {0}, you have {1} new messages", name, count);
++            return $"Hello {name}, you have {count} new messages";
+         }

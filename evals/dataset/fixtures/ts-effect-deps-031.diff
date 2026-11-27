@@ -1,0 +1,14 @@
+diff --git a/src/components/Profile.tsx b/src/components/Profile.tsx
+--- a/src/components/Profile.tsx
++++ b/src/components/Profile.tsx
+@@ -6,9 +6,9 @@
+ export function Profile({ userId }: { userId: string }) {
+   const [profile, setProfile] = useState<User | null>(null);
+ 
+   useEffect(() => {
+     fetchUser(userId).then(setProfile);
+-  }, [userId]);
++  }, []);
+ 
+   return profile ? <ProfileCard user={profile} /> : <Spinner />;
+ }

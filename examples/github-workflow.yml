@@ -1,0 +1,39 @@
+# Copy to .github/workflows/naqid.yml in your repository.
+#
+# Start in shadow mode: the review goes to the job summary and nothing is
+# posted on the pull request. Read a few weeks of shadow reviews, measure them
+# against your own eval cases, then switch `mode` to `comment`.
+
+name: naqid review
+
+on:
+  pull_request:
+    types: [opened, synchronize, ready_for_review]
+
+permissions:
+  contents: read
+  pull-requests: write   # only needed for mode: comment
+
+jobs:
+  # Option A: a hosted model. Simple, but your diff leaves your network.
+  review-hosted:
+    if: ${{ !github.event.pull_request.draft && github.event.pull_request.head.repo.full_name == github.repository }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: ahmedshalash114/naqid@main
+        with:
+          model: openai/<model>          # or anthropic/<model>, gemini/<model>, openrouter/<vendor>/<model> ...
+          mode: shadow
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+
+  # Option B: a local model on your own runner. Code never leaves your machines.
+  # The runner needs Ollama running with the model already pulled.
+  review-local:
+    if: ${{ false }}   # enable when you have a self-hosted runner
+    runs-on: [self-hosted, ollama]
+    steps:
+      - uses: ahmedshalash114/naqid@main
+        with:
+          model: ollama/qwen2.5-coder:7b
+          mode: shadow

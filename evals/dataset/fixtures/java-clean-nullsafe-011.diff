@@ -1,0 +1,12 @@
+diff --git a/src/main/java/com/acme/users/NameFormatter.java b/src/main/java/com/acme/users/NameFormatter.java
+--- a/src/main/java/com/acme/users/NameFormatter.java
++++ b/src/main/java/com/acme/users/NameFormatter.java
+@@ -10,3 +10,7 @@
+     public String displayName(User user) {
+-        return user.getFirstName() + " " + user.getMiddleName().trim() + " " + user.getLastName();
++        String middle = user.getMiddleName() == null ? "" : user.getMiddleName().trim();
++        if (middle.isEmpty()) {
++            return user.getFirstName() + " " + user.getLastName();
++        }
++        return user.getFirstName() + " " + middle + " " + user.getLastName();
+     }

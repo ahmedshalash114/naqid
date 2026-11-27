@@ -1,0 +1,16 @@
+diff --git a/src/main/java/com/acme/billing/InvoiceCalculator.java b/src/main/java/com/acme/billing/InvoiceCalculator.java
+--- a/src/main/java/com/acme/billing/InvoiceCalculator.java
++++ b/src/main/java/com/acme/billing/InvoiceCalculator.java
+@@ -41,7 +41,11 @@
+     public BigDecimal total(List<LineItem> items) {
+         BigDecimal sum = BigDecimal.ZERO;
+         for (LineItem item : items) {
+             sum = sum.add(item.getPrice().multiply(BigDecimal.valueOf(item.getQuantity())));
+         }
+-        return sum;
++        return roundTotal(sum);
++    }
++
++    private BigDecimal roundTotal(BigDecimal value) {
++        return value.setScale(2, RoundingMode.HALF_EVEN);
+     }

@@ -1,0 +1,9 @@
+diff --git a/src/shipping/label.ts b/src/shipping/label.ts
+--- a/src/shipping/label.ts
++++ b/src/shipping/label.ts
+@@ -5,4 +5,4 @@
+ export function labelFor(order: Order): string {
+-  const address = order.customer ? order.customer.address : order.shippingAddress;
++  const address = order.customer.address ?? order.shippingAddress;
+   return `${address.street}, ${address.zip}`;
+ }

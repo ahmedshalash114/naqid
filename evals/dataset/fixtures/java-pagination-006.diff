@@ -1,0 +1,9 @@
+diff --git a/src/main/java/com/acme/billing/InvoiceService.java b/src/main/java/com/acme/billing/InvoiceService.java
+--- a/src/main/java/com/acme/billing/InvoiceService.java
++++ b/src/main/java/com/acme/billing/InvoiceService.java
+@@ -52,3 +52,4 @@
+     public List<Invoice> list(int page, int size) {
+-        return invoiceDao.findAll();
++        int offset = page * size;
++        return invoiceDao.findPage(offset, size);
+     }

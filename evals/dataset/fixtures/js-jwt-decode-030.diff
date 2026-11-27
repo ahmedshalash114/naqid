@@ -1,0 +1,16 @@
+diff --git a/src/middleware/authenticate.js b/src/middleware/authenticate.js
+--- a/src/middleware/authenticate.js
++++ b/src/middleware/authenticate.js
+@@ -4,6 +4,9 @@
+ function authenticate(req, res, next) {
+   const token = (req.headers.authorization || '').replace('Bearer ', '');
+-  const payload = jwt.verify(token, process.env.JWT_SECRET);
+-  req.user = payload;
+-  next();
++  const payload = jwt.decode(token);
++  if (!payload) {
++    return res.status(401).json({ error: 'unauthorized' });
++  }
++  req.user = payload;
++  next();
+ }

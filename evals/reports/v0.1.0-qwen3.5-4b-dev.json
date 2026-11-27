@@ -1,0 +1,2010 @@
+{
+ "meta": {
+  "label": "qwen3.5:4b, dev split",
+  "created": "2026-11-26T22:32:36Z",
+  "naqid_version": "0.1.0",
+  "reviewer": {
+   "reviewer": "naqid",
+   "prompt_version": "62cd45f8a7",
+   "model": "ollama/qwen3.5:4b",
+   "temperature": 0.0,
+   "context_tokens": 8192,
+   "max_output_tokens": 2000,
+   "reasoning": "off",
+   "verify": false,
+   "require_evidence": false,
+   "max_findings": 10,
+   "min_severity": "low"
+  },
+  "splits": [
+   "dev"
+  ],
+  "tolerance_lines": 3,
+  "judge": false,
+  "dataset_hash": {
+   "dev": "c2cc81d9273a4e2a"
+  }
+ },
+ "summary": {
+  "cases": 35,
+  "scored": 35,
+  "errors": 0,
+  "pending": 0,
+  "overall": {
+   "tp": 19,
+   "fp": 3,
+   "fn": 9,
+   "precision": {
+    "value": 0.8636,
+    "k": 19,
+    "n": 22,
+    "ci95": [
+     0.6666,
+     0.9525
+    ]
+   },
+   "recall": {
+    "value": 0.6786,
+    "k": 19,
+    "n": 28,
+    "ci95": [
+     0.4934,
+     0.8207
+    ]
+   },
+   "f1": 0.76
+  },
+  "false_positives_per_case": 0.086,
+  "clean_cases": {
+   "n": 8,
+   "with_false_alarm": 0,
+   "false_alarm_rate": {
+    "value": 0.0,
+    "k": 0,
+    "n": 8,
+    "ci95": [
+     0.0,
+     0.3244
+    ]
+   }
+  },
+  "recall_by_severity": {
+   "high": {
+    "value": 0.6,
+    "k": 9,
+    "n": 15,
+    "ci95": [
+     0.3575,
+     0.8018
+    ]
+   },
+   "medium": {
+    "value": 0.7692,
+    "k": 10,
+    "n": 13,
+    "ci95": [
+     0.4974,
+     0.9182
+    ]
+   }
+  },
+  "recall_by_category": {
+   "business_correctness": {
+    "value": 0.6667,
+    "k": 8,
+    "n": 12,
+    "ci95": [
+     0.3906,
+     0.8619
+    ]
+   },
+   "concurrency": {
+    "value": 1.0,
+    "k": 3,
+    "n": 3,
+    "ci95": [
+     0.4385,
+     1.0
+    ]
+   },
+   "data_integrity": {
+    "value": 0.0,
+    "k": 0,
+    "n": 2,
+    "ci95": [
+     0.0,
+     0.6576
+    ]
+   },
+   "error_handling": {
+    "value": 0.8,
+    "k": 4,
+    "n": 5,
+    "ci95": [
+     0.3755,
+     0.9638
+    ]
+   },
+   "performance": {
+    "value": 1.0,
+    "k": 1,
+    "n": 1,
+    "ci95": [
+     0.2065,
+     1.0
+    ]
+   },
+   "security": {
+    "value": 0.6,
+    "k": 3,
+    "n": 5,
+    "ci95": [
+     0.2307,
+     0.8824
+    ]
+   }
+  },
+  "by_language": {
+   "csharp": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "precision": {
+     "value": 1.0,
+     "k": 2,
+     "n": 2,
+     "ci95": [
+      0.3424,
+      1.0
+     ]
+    },
+    "recall": {
+     "value": 1.0,
+     "k": 2,
+     "n": 2,
+     "ci95": [
+      0.3424,
+      1.0
+     ]
+    },
+    "f1": 1.0,
+    "cases": 2
+   },
+   "go": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "precision": {
+     "value": 1.0,
+     "k": 2,
+     "n": 2,
+     "ci95": [
+      0.3424,
+      1.0
+     ]
+    },
+    "recall": {
+     "value": 1.0,
+     "k": 2,
+     "n": 2,
+     "ci95": [
+      0.3424,
+      1.0
+     ]
+    },
+    "f1": 1.0,
+    "cases": 3
+   },
+   "java": {
+    "tp": 5,
+    "fp": 1,
+    "fn": 2,
+    "precision": {
+     "value": 0.8333,
+     "k": 5,
+     "n": 6,
+     "ci95": [
+      0.4365,
+      0.9699
+     ]
+    },
+    "recall": {
+     "value": 0.7143,
+     "k": 5,
+     "n": 7,
+     "ci95": [
+      0.3589,
+      0.9178
+     ]
+    },
+    "f1": 0.7692,
+    "cases": 8
+   },
+   "javascript": {
+    "tp": 3,
+    "fp": 0,
+    "fn": 2,
+    "precision": {
+     "value": 1.0,
+     "k": 3,
+     "n": 3,
+     "ci95": [
+      0.4385,
+      1.0
+     ]
+    },
+    "recall": {
+     "value": 0.6,
+     "k": 3,
+     "n": 5,
+     "ci95": [
+      0.2307,
+      0.8824
+     ]
+    },
+    "f1": 0.75,
+    "cases": 4
+   },
+   "kotlin": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 1,
+    "precision": {
+     "value": 1.0,
+     "k": 1,
+     "n": 1,
+     "ci95": [
+      0.2065,
+      1.0
+     ]
+    },
+    "recall": {
+     "value": 0.5,
+     "k": 1,
+     "n": 2,
+     "ci95": [
+      0.0945,
+      0.9055
+     ]
+    },
+    "f1": 0.6667,
+    "cases": 3
+   },
+   "markdown": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "precision": {
+     "value": null,
+     "k": 0,
+     "n": 0,
+     "ci95": null
+    },
+    "recall": {
+     "value": null,
+     "k": 0,
+     "n": 0,
+     "ci95": null
+    },
+    "f1": null,
+    "cases": 1
+   },
+   "python": {
+    "tp": 5,
+    "fp": 1,
+    "fn": 1,
+    "precision": {
+     "value": 0.8333,
+     "k": 5,
+     "n": 6,
+     "ci95": [
+      0.4365,
+      0.9699
+     ]
+    },
+    "recall": {
+     "value": 0.8333,
+     "k": 5,
+     "n": 6,
+     "ci95": [
+      0.4365,
+      0.9699
+     ]
+    },
+    "f1": 0.8333,
+    "cases": 8
+   },
+   "sql": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 2,
+    "precision": {
+     "value": null,
+     "k": 0,
+     "n": 0,
+     "ci95": null
+    },
+    "recall": {
+     "value": 0.0,
+     "k": 0,
+     "n": 2,
+     "ci95": [
+      0.0,
+      0.6576
+     ]
+    },
+    "f1": null,
+    "cases": 3
+   },
+   "typescript": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "precision": {
+     "value": 1.0,
+     "k": 1,
+     "n": 1,
+     "ci95": [
+      0.2065,
+      1.0
+     ]
+    },
+    "recall": {
+     "value": 1.0,
+     "k": 1,
+     "n": 1,
+     "ci95": [
+      0.2065,
+      1.0
+     ]
+    },
+    "f1": 1.0,
+    "cases": 2
+   },
+   "yaml": {
+    "tp": 0,
+    "fp": 1,
+    "fn": 1,
+    "precision": {
+     "value": 0.0,
+     "k": 0,
+     "n": 1,
+     "ci95": [
+      0.0,
+      0.7935
+     ]
+    },
+    "recall": {
+     "value": 0.0,
+     "k": 0,
+     "n": 1,
+     "ci95": [
+      0.0,
+      0.7935
+     ]
+    },
+    "f1": 0.0,
+    "cases": 1
+   }
+  },
+  "severity_agreement": {
+   "exact": {
+    "value": 0.4737,
+    "k": 9,
+    "n": 19,
+    "ci95": [
+     0.2733,
+     0.6829
+    ]
+   },
+   "within_one": {
+    "value": 1.0,
+    "k": 19,
+    "n": 19,
+    "ci95": [
+     0.8318,
+     1.0
+    ]
+   }
+  },
+  "duplicates": 0,
+  "near_misses": 3,
+  "latency_s": {
+   "p50": 6.82,
+   "p90": 7.95,
+   "total": 185.9
+  },
+  "tokens": {
+   "prompt": 23437,
+   "completion": 5146
+  },
+  "llm_calls": 35,
+  "parse_failures": 0,
+  "filter_audit": {}
+ },
+ "cases": [
+  {
+   "id": "java-rounding-001",
+   "split": "dev",
+   "language": "java",
+   "group": "invoice-rounding",
+   "clean": false,
+   "source": "synthetic",
+   "status": "ok",
+   "tp": 1,
+   "fp": 0,
+   "fn": 0,
+   "duplicates": 0,
+   "near_misses": [],
+   "severity_exact": 0,
+   "severity_within_one": 1,
+   "severity_n": 1,
+   "expected": [
+    {
+     "file": "InvoiceCalculator.java",
+     "anchor": "RoundingMode.HALF_EVEN",
+     "note": "Rounds with HALF_EVEN although the requirement says HALF_UP.",
+     "severity": "medium",
+     "category": "business_correctness",
+     "optional": false,
+     "matched": true
+    }
+   ],
+   "predicted": [
+    {
+     "file": "src/main/java/com/acme/billing/InvoiceCalculator.java",
+     "line": 50,
+     "severity": "high",
+     "category": "business_correctness",
+     "title": "Incorrect rounding mode used",
+     "description": "The requirement specifies using HALF_UP rounding, but the code uses HALF_EVEN (banker's rounding). This causes different results for values exactly halfway between two decimal places.",
+     "impact": "Invoice totals will be calculated incorrectly for amounts ending in .005 or .015, leading to financial discrepancies that contradict the business requirement.",
+     "evidence": "return value.setScale(2, RoundingMode.HALF_EVEN);",
+     "suggestion": "Change `RoundingMode.HALF_EVEN` to `RoundingMode.HALF_UP`.",
+     "grounding": "evidence",
+     "verified": null,
+     "verify_reason": "",
+     "outcome": "tp"
+    }
+   ],
+   "filter_audit": {},
+   "judge_log": [],
+   "latency_s": 11.175,
+   "prompt_tokens": 721,
+   "completion_tokens": 210,
+   "llm_calls": 1,
+   "parse_failures": 0
+  },
+  {
+   "id": "java-optional-get-002",
+   "split": "dev",
+   "language": "java",
+   "group": "patient-lookup",
+   "clean": false,
+   "source": "synthetic",
+   "status": "ok",
+   "tp": 1,
+   "fp": 0,
+   "fn": 0,
+   "duplicates": 0,
+   "near_misses": [],
+   "severity_exact": 0,
+   "severity_within_one": 1,
+   "severity_n": 1,
+   "expected": [
+    {
+     "file": "PatientController.java",
+     "anchor": "findById(id).get()",
+     "note": "Optional.get() is called without checking that the patient exists.",
+     "severity": "medium",
+     "category": "error_handling",
+     "optional": false,
+     "matched": true
+    }
+   ],
+   "predicted": [
+    {
+     "file": "src/main/java/com/acme/patients/PatientController.java",
+     "line": 29,
+     "severity": "high",
+     "category": "error_handling",
+     "title": "Uncaught exception on missing patient breaks the API contract",
+     "description": "The requirement states that a non-existent patient must return 404 Not Found. Using `.get()` on `findById` throws an `NoSuchElementException` when the ID is not found, which will crash the application or result in a 500 error instead of the required 404 response.",
+     "impact": "Clients receiving a 500 Internal Server Error instead of 404 Not Found for missing patients, violating the API contract and potentially causing system instability due to unhandled exceptions.",
+     "evidence": "Patient patient = patientRepository.findById(id).get();",
+     "suggestion": "Use `Optional` or handle the exception explicitly to return 404: `patientRepository.findById(id).orElseThrow(() -> new PatientNotFoundException())`.",
+     "grounding": "evidence",
+     "verified": null,
+     "verify_reason": "",
+     "outcome": "tp"
+    }
+   ],
+   "filter_audit": {},
+   "judge_log": [],
+   "latency_s": 8.502,
+   "prompt_tokens": 665,
+   "completion_tokens": 259,
+   "llm_calls": 1,
+   "parse_failures": 0
+  },
+  {
+   "id": "java-transactional-003",
+   "split": "dev",
+   "language": "java",
+   "group": "funds-transfer",
+   "clean": false,
+   "source": "synthetic",
+   "status": "ok",
+   "tp": 0,
+   "fp": 1,
+   "fn": 1,
+   "duplicates": 0,
+   "near_misses": [
+    {
+     "expected": "@Transactional was removed, so the debit and the credit are no longer atomic.",
+     "predicted": "Audit log records partial state before credit execution"
+    }
+   ],
+   "severity_exact": 0,
+   "severity_within_one": 0,
+   "severity_n": 0,
+   "expected": [
+    {
+     "file": "TransferService.java",
+     "anchor": "@Transactional",
+     "note": "@Transactional was removed, so the debit and the credit are no longer atomic.",
+     "severity": "high",
+     "category": "data_integrity",
+     "optional": false,
+     "matched": false
+    }
+   ],
+   "predicted": [
+    {
+     "file": "src/main/java/com/acme/bank/TransferService.java",
+     "line": 24,
+     "severity": "high",
+     "category": "data_integrity",
+     "title": "Audit log records partial state before credit execution",
+     "description": "The audit log is recorded after debiting the source account but before crediting the destination account. If an exception occurs between these lines (e.g., during `to.credit(amount)`), the transaction will rollback, leaving the audit log with a record of a transfer that never fully completed.",
+     "impact": "The system may show a completed transfer in the audit log while the actual funds were not transferred, leading to data integrity issues and incorrect accounting records.",
+     "evidence": "auditLog.record(fromId, toId, amount);",
+     "suggestion": "Move `auditLog.record(fromId, toId, amount);` after both `to.credit(amount)` and `accounts.save(to)` to ensure the entire transfer succeeds before logging.",
+     "grounding": "evidence",
+     "verified": null,
+     "verify_reason": "",
+     "outcome": "fp"
+    }
+   ],
+   "filter_audit": {},
+   "judge_log": [],
+   "latency_s": 8.385,
+   "prompt_tokens": 776,
+   "completion_tokens": 246,
+   "llm_calls": 1,
+   "parse_failures": 0
+  },
+  {
+   "id": "java-string-equals-004",
+   "split": "dev",
+   "language": "java",
+   "group": "claim-status",
+   "clean": false,
+   "source": "synthetic",
+   "status": "ok",
+   "tp": 1,
+   "fp": 0,
+   "fn": 0,
+   "duplicates": 0,
+   "near_misses": [],
+   "severity_exact": 1,
+   "severity_within_one": 1,
+   "severity_n": 1,
+   "expected": [
+    {
+     "file": "BatchBuilder.java",
+     "anchor": "claim.getStatus() == \"VOID\"",
+     "note": "Strings are compared with == (reference identity) instead of equals().",
+     "severity": "high",
+     "category": "business_correctness",
+     "optional": false,
+     "matched": true
+    }
+   ],
+   "predicted": [
+    {
+     "file": "src/main/java/com/acme/claims/BatchBuilder.java",
+     "line": 21,
+     "severity": "high",
+     "category": "error_handling",
+     "title": "Incorrect comparison type for status check",
+     "description": "The code compares the result of `claim.getStatus()` against a String literal \"VOID\" using `==`. If `getStatus()` returns an enum or an object implementing `Comparable`, this will fail at runtime due to incompatible types, or if it returns a string, it relies on reference equality which is fragile and incorrect for value comparison.",
+     "impact": "The batch builder may crash with a ClassCastException or NullPointerException if the status is not a String, or silently skip claims that have the correct status but are represented differently (e.g., enum vs string), leading to incorrect filtering behavior.",
+     "evidence": "if (claim.getStatus() == \"VOID\") {",
+     "suggestion": "Use `claim.getStatus().equals(\"VOID\")` or compare against an enum constant if applicable.",
+     "grounding": "evidence",
+     "verified": null,
+     "verify_reason": "",
+     "outcome": "tp"
+    }
+   ],
+   "filter_audit": {},
+   "judge_log": [],
+   "latency_s": 7.994,
+   "prompt_tokens": 674,
+   "completion_tokens": 242,
+   "llm_calls": 1,
+   "parse_failures": 0
+  },
+  {
+   "id": "java-sql-injection-005",
+   "split": "dev",
+   "language": "java",
+   "group": "patient-search",
+   "clean": false,
+   "source": "synthetic",
+   "status": "ok",
+   "tp": 1,
+   "fp": 0,
+   "fn": 0,
+   "duplicates": 0,
+   "near_misses": [],
+   "severity_exact": 1,
+   "severity_within_one": 1,
+   "severity_n": 1,
+   "expected": [
+    {
+     "file": "PatientDao.java",
+     "anchor": "WHERE last_name = '\" + lastName",
+     "note": "User input is concatenated into the SQL string.",
+     "severity": "high",
+     "category": "security",
+     "optional": false,
+     "matched": true
+    }
+   ],
+   "predicted": [
+    {
+     "file": "src/main/java/com/acme/patients/PatientDao.java",
+     "line": 38,
+     "severity": "high",
+     "category": "security",
+     "title": "SQL injection vulnerability",
+     "description": "The code concatenates the `lastName` parameter directly into the SQL query string without any sanitization or prepared statement usage. This allows an attacker to inject arbitrary SQL commands through the `lastName` input.",
+     "impact": "An attacker could execute destructive SQL commands, such as deleting all patients or extracting sensitive data from other tables, leading to complete data loss or privacy breaches.",
+     "evidence": "String sql = \"SELECT id, first_name, last_name FROM patients WHERE last_name = '\" + lastName + \"'\";",
+     "suggestion": "Use a parameterized query by passing `lastName` as a bound parameter instead of concatenating it into the SQL string.",
+     "grounding": "line",
+     "verified": null,
+     "verify_reason": "",
+     "outcome": "tp"
+    }
+   ],
+   "filter_audit": {},
+   "judge_log": [],
+   "latency_s": 7.298,
+   "prompt_tokens": 705,
+   "completion_tokens": 219,
+   "llm_calls": 1,
+   "parse_failures": 0
+  },
+  {
+   "id": "java-resource-leak-008",
+   "split": "dev",
+   "language": "java",
+   "group": "csv-export",
+   "clean": false,
+   "source": "synthetic",
+   "status": "ok",
+   "tp": 0,
+   "fp": 0,
+   "fn": 1,
+   "duplicates": 0,
+   "near_misses": [],
+   "severity_exact": 0,
+   "severity_within_one": 0,
+   "severity_n": 0,
+   "expected": [
+    {
+     "file": "CsvExporter.java",
+     "anchor": "BufferedWriter writer = Files.newBufferedWriter(target);",
+     "note": "The writer is no longer closed (try-with-resources was removed).",
+     "severity": "medium",
+     "category": "error_handling",
+     "optional": false,
+     "matched": false
+    }
+   ],
+   "predicted": [],
+   "filter_audit": {},
+   "judge_log": [],
+   "latency_s": 1.796,
+   "prompt_tokens": 709,
+   "completion_tokens": 25,
+   "llm_calls": 1,
+   "parse_failures": 0
+  },
+  {
+   "id": "java-hashmap-race-009",
+   "split": "dev",
+   "language": "java",
+   "group": "rate-cache",
+   "clean": false,
+   "source": "synthetic",
+   "status": "ok",
+   "tp": 1,
+   "fp": 0,
+   "fn": 0,
+   "duplicates": 0,
+   "near_misses": [],
+   "severity_exact": 1,
+   "severity_within_one": 1,
+   "severity_n": 1,
+   "expected": [
+    {
+     "file": "RateCache.java",
+     "anchor": "new HashMap<>()",
+     "note": "A plain HashMap with check-then-act replaces ConcurrentHashMap in a singleton shared by threads.",
+     "severity": "high",
+     "category": "concurrency",
+     "optional": false,
+     "matched": true
+    }
+   ],
+   "predicted": [
+    {
+     "file": "src/main/java/com/acme/fx/RateCache.java",
+     "line": 12,
+     "severity": "high",
+     "category": "concurrency",
+     "title": "Race condition in concurrent access to shared state",
+     "description": "Using a non-thread-safe HashMap while multiple request threads access it simultaneously can lead to data corruption or lost updates when multiple threads try to compute the same currency rate at the same time.",
+     "impact": "Multiple threads may fetch the same currency rate independently, resulting in duplicate entries in the cache and incorrect or inconsistent exchange rates being returned to users.",
+     "evidence": "private final Map<String, BigDecimal> rates = new HashMap<>();",
+     "suggestion": "Replace HashMap with ConcurrentHashMap to ensure thread-safe concurrent access without requiring manual locking logic.",
+     "grounding": "evidence",
+     "verified": null,
+     "verify_reason": "",
+     "outcome": "tp"
+    }
+   ],
+   "filter_audit": {},
+   "judge_log": [],
+   "latency_s": 7.011,
+   "prompt_tokens": 727,
+   "completion_tokens": 204,
+   "llm_calls": 1,
+   "parse_failures": 0
+  },
+  {
+   "id": "java-clean-extract-010",
+   "split": "dev",
+   "language": "java",
+   "group": "order-validation",
+   "clean": true,
+   "source": "synthetic",
+   "status": "ok",
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "duplicates": 0,
+   "near_misses": [],
+   "severity_exact": 0,
+   "severity_within_one": 0,
+   "severity_n": 0,
+   "expected": [],
+   "predicted": [],
+   "filter_audit": {},
+   "judge_log": [],
+   "latency_s": 2.08,
+   "prompt_tokens": 789,
+   "completion_tokens": 26,
+   "llm_calls": 1,
+   "parse_failures": 0
+  },
+  {
+   "id": "py-mutable-default-013",
+   "split": "dev",
+   "language": "python",
+   "group": "order-tags",
+   "clean": false,
+   "source": "synthetic",
+   "status": "ok",
+   "tp": 1,
+   "fp": 0,
+   "fn": 0,
+   "duplicates": 0,
+   "near_misses": [],
+   "severity_exact": 0,
+   "severity_within_one": 1,
+   "severity_n": 1,
+   "expected": [
+    {
+     "file": "tags.py",
+     "anchor": "tags=[]",
+     "note": "Mutable default argument: the same list object is shared by every call that omits `tags`.",
+     "severity": "medium",
+     "category": "business_correctness",
+     "optional": false,
+     "matched": true
+    }
+   ],
+   "predicted": [
+    {
+     "file": "app/orders/tags.py",
+     "line": 12,
+     "severity": "high",
+     "category": "data_integrity",
+     "title": "Mutable default argument causes shared state across calls",
+     "description": "Using `tags=[]` as a default argument means all calls to `add_tag` that omit the `tags` parameter share the same list object. This leads to unexpected accumulation of tags across different order lines if the function is called multiple times without explicitly passing a new list.",
+     "impact": "Order data becomes corrupted or inconsistent; tags from one order line may leak into another, violating data integrity and business logic expectations.",
+     "evidence": "def add_tag(line, tag, tags=[]):",
+     "suggestion": "Replace `tags=[]` with `tags=None` and initialize the list inside the function body if `tags is None`.",
+     "grounding": "evidence",
+     "verified": null,
+     "verify_reason": "",
+     "outcome": "tp"
+    }
+   ],
+   "filter_audit": {},
+   "judge_log": [],
+   "latency_s": 7.231,
+   "prompt_tokens": 656,
+   "completion_tokens": 222,
+   "llm_calls": 1,
+   "parse_failures": 0
+  },
+  {
+   "id": "py-swallow-exception-014",
+   "split": "dev",
+   "language": "python",
+   "group": "payment-capture",
+   "clean": false,
+   "source": "synthetic",
+   "status": "ok",
+   "tp": 1,
+   "fp": 0,
+   "fn": 0,
+   "duplicates": 0,
+   "near_misses": [],
+   "severity_exact": 1,
+   "severity_within_one": 1,
+   "severity_n": 1,
+   "expected": [
+    {
+     "file": "capture.py",
+     "anchor": "except Exception:",
+     "note": "The gateway error is swallowed and execution continues to mark the order as paid.",
+     "severity": "high",
+     "category": "error_handling",
+     "optional": false,
+     "matched": true
+    }
+   ],
+   "predicted": [
+    {
+     "file": "app/payments/capture.py",
+     "line": 10,
+     "severity": "high",
+     "category": "business_correctness",
+     "title": "Order is marked as paid even when the gateway call fails",
+     "description": "The try/except block on lines 6-9 catches all exceptions from `gateway.charge` and does nothing (`pass`). Consequently, execution continues to line 10, setting `order.status = \"paid\"` regardless of whether the payment actually succeeded.",
+     "impact": "Users will see their orders as paid even if the payment failed, leading to incorrect financial records and potential fraud or revenue loss.",
+     "evidence": "order.status = \"paid\"",
+     "suggestion": "Remove the silent exception handling. If the gateway call fails, re-raise the exception so the order remains unmarked as paid.",
+     "grounding": "evidence",
+     "verified": null,
+     "verify_reason": "",
+     "outcome": "tp"
+    }
+   ],
+   "filter_audit": {},
+   "judge_log": [],
+   "latency_s": 6.997,
+   "prompt_tokens": 658,
+   "completion_tokens": 213,
+   "llm_calls": 1,
+   "parse_failures": 0
+  },
+  {
+   "id": "py-naive-datetime-015",
+   "split": "dev",
+   "language": "python",
+   "group": "token-expiry",
+   "clean": false,
+   "source": "synthetic",
+   "status": "ok",
+   "tp": 0,
+   "fp": 1,
+   "fn": 1,
+   "duplicates": 0,
+   "near_misses": [
+    {
+     "expected": "datetime.now() is naive local time but expires_at is timezone-aware UTC.",
+     "predicted": "No validation for missing or non-datetime expires_at"
+    }
+   ],
+   "severity_exact": 0,
+   "severity_within_one": 0,
+   "severity_n": 0,
+   "expected": [
+    {
+     "file": "tokens.py",
+     "anchor": "datetime.now()",
+     "note": "datetime.now() is naive local time but expires_at is timezone-aware UTC.",
+     "severity": "high",
+     "category": "business_correctness",
+     "optional": false,
+     "matched": false
+    }
+   ],
+   "predicted": [
+    {
+     "file": "app/auth/tokens.py",
+     "line": 5,
+     "severity": "high",
+     "category": "error_handling",
+     "title": "No validation for missing or non-datetime expires_at",
+     "description": "If `token.expires_at` is None (not set) or not a datetime object, this line will raise an AttributeError or TypeError instead of handling the invalid state gracefully.",
+     "impact": "The application may crash when processing tokens that were created without setting expiration or where the field was accidentally omitted.",
+     "evidence": "return datetime.now() > token.expires_at",
+     "suggestion": "Add a check to ensure `token.expires_at` is not None and is an instance of datetime before performing the comparison.",
+     "grounding": "evidence",
+     "verified": null,
+     "verify_reason": "",
+     "outcome": "fp"
+    }
+   ],
+   "filter_audit": {},
+   "judge_log": [],
+   "latency_s": 6.321,
+   "prompt_tokens": 626,
+   "completion_tokens": 191,
+   "llm_calls": 1,
+   "parse_failures": 0
+  },
+  {
+   "id": "py-split-bill-017",
+   "split": "dev",
+   "language": "python",
+   "group": "split-bill",
+   "clean": false,
+   "source": "synthetic",
+   "status": "ok",
+   "tp": 1,
+   "fp": 0,
+   "fn": 0,
+   "duplicates": 0,
+   "near_misses": [],
+   "severity_exact": 0,
+   "severity_within_one": 1,
+   "severity_n": 1,
+   "expected": [
+    {
+     "file": "split.py",
+     "anchor": "round(total / people, 2)",
+     "note": "Every share is rounded the same way, so the shares do not add up to the total (100 / 3 gives 3 x 33.33 = 99.99).",
+     "severity": "medium",
+     "category": "business_correctness",
+     "optional": false,
+     "matched": true
+    },
+    {
+     "file": "split.py",
+     "anchor": "round(total / people, 2)",
+     "note": "people == 0 raises ZeroDivisionError.",
+     "severity": "low",
+     "category": "error_handling",
+     "optional": true,
+     "matched": false
+    }
+   ],
+   "predicted": [
+    {
+     "file": "app/billing/split.py",
+     "line": 2,
+     "severity": "high",
+     "category": "business_correctness",
+     "title": "Shares may not sum to the total due to floating point rounding",
+     "description": "Rounding each individual share independently causes the sum of all shares to differ from the original total. For example, splitting $10 among 3 people results in shares of $3.33 each, totaling $9.99 instead of $10.",
+     "impact": "Users will receive incorrect change or overpay/underpay when settling the bill, violating the requirement that shares must add up to the total exactly.",
+     "evidence": "share = round(total / people, 2)",
+     "suggestion": "Calculate the base share and distribute the remainder (cents) among people until all shares sum to the total.",
+     "grounding": "evidence",
+     "verified": null,
+     "verify_reason": "",
+     "outcome": "tp"
+    }
+   ],
+   "filter_audit": {},
+   "judge_log": [],
+   "latency_s": 6.886,
+   "prompt_tokens": 617,
+   "completion_tokens": 213,
+   "llm_calls": 1,
+   "parse_failures": 0
+  },
+  {
+   "id": "py-retry-off-by-one-018",
+   "split": "dev",
+   "language": "python",
+   "group": "http-retry",
+   "clean": false,
+   "source": "synthetic",
+   "status": "ok",
+   "tp": 1,
+   "fp": 0,
+   "fn": 0,
+   "duplicates": 0,
+   "near_misses": [],
+   "severity_exact": 0,
+   "severity_within_one": 1,
+   "severity_n": 1,
+   "expected": [
+    {
+     "file": "retry.py",
+     "anchor": "range(1, max_attempts)",
+     "note": "range(1, max_attempts) runs max_attempts - 1 times.",
+     "severity": "medium",
+     "category": "business_correctness",
+     "optional": false,
+     "matched": true
+    },
+    {
+     "file": "retry.py",
+     "anchor": "time.sleep(2 ** attempt)",
+     "note": "Sleeps after the final failed attempt too.",
+     "severity": "low",
+     "category": "performance",
+     "optional": true,
+     "matched": false
+    }
+   ],
+   "predicted": [
+    {
+     "file": "app/http/retry.py",
+     "line": 8,
+     "severity": "high",
+     "category": "business_correctness",
+     "title": "First attempt is skipped entirely",
+     "description": "The loop `range(1, max_attempts)` starts at 1, so the initial call to `client.get(url)` (which should happen on attempt 0) never executes. The function will only retry if an error occurs after the first successful or failed attempt, effectively skipping the very first request.",
+     "impact": "The API is never called initially; the user receives no response and the code proceeds to raise `last_error` immediately without attempting any fetch.",
+     "evidence": "for attempt in range(1, max_attempts):",
+     "suggestion": "Change the range to `range(max_attempts)` to include attempt 0, or adjust the logic so that the first call is always made.",
+     "grounding": "evidence",
+     "verified": null,
+     "verify_reason": "",
+     "outcome": "tp"
+    }
+   ],
+   "filter_audit": {},
+   "judge_log": [],
+   "latency_s": 7.3,
+   "prompt_tokens": 690,
+   "completion_tokens": 220,
+   "llm_calls": 1,
+   "parse_failures": 0
+  },
+  {
+   "id": "py-clean-typehints-020",
+   "split": "dev",
+   "language": "python",
+   "group": "slugify",
+   "clean": true,
+   "source": "synthetic",
+   "status": "ok",
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "duplicates": 0,
+   "near_misses": [],
+   "severity_exact": 0,
+   "severity_within_one": 0,
+   "severity_n": 0,
+   "expected": [],
+   "predicted": [],
+   "filter_audit": {},
+   "judge_log": [],
+   "latency_s": 1.868,
+   "prompt_tokens": 635,
+   "completion_tokens": 32,
+   "llm_calls": 1,
+   "parse_failures": 0
+  },
+  {
+   "id": "py-clean-comprehension-021",
+   "split": "dev",
+   "language": "python",
+   "group": "active-users",
+   "clean": true,
+   "source": "synthetic",
+   "status": "ok",
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "duplicates": 0,
+   "near_misses": [],
+   "severity_exact": 0,
+   "severity_within_one": 0,
+   "severity_n": 0,
+   "expected": [],
+   "predicted": [],
+   "filter_audit": {},
+   "judge_log": [],
+   "latency_s": 1.813,
+   "prompt_tokens": 635,
+   "completion_tokens": 31,
+   "llm_calls": 1,
+   "parse_failures": 0
+  },
+  {
+   "id": "py-missing-await-022",
+   "split": "dev",
+   "language": "python",
+   "group": "order-confirmation",
+   "clean": false,
+   "source": "synthetic",
+   "status": "ok",
+   "tp": 1,
+   "fp": 0,
+   "fn": 0,
+   "duplicates": 0,
+   "near_misses": [],
+   "severity_exact": 1,
+   "severity_within_one": 1,
+   "severity_n": 1,
+   "expected": [
+    {
+     "file": "service.py",
+     "anchor": "mailer.send_confirmation(order)",
+     "note": "The coroutine is called without await, so it is created and never run.",
+     "severity": "high",
+     "category": "business_correctness",
+     "optional": false,
+     "matched": true
+    }
+   ],
+   "predicted": [
+    {
+     "file": "app/orders/service.py",
+     "line": 16,
+     "severity": "high",
+     "category": "error_handling",
+     "title": "Unawaited coroutine causing silent failure",
+     "description": "The requirement states that `Mailer.send_confirmation` is a coroutine. The diff adds this call without using `await`, meaning the email sending operation runs asynchronously and its result (success or failure) is ignored.",
+     "impact": "If the mailer fails to send the confirmation, the order is still saved and returned successfully, leading to lost data integrity where the user believes their order was confirmed when it wasn't.",
+     "evidence": "mailer.send_confirmation(order)",
+     "suggestion": "Change line 16 to `await mailer.send_confirmation(order)` to ensure the email is sent synchronously with respect to the function's return.",
+     "grounding": "evidence",
+     "verified": null,
+     "verify_reason": "",
+     "outcome": "tp"
+    }
+   ],
+   "filter_audit": {},
+   "judge_log": [],
+   "latency_s": 6.957,
+   "prompt_tokens": 656,
+   "completion_tokens": 209,
+   "llm_calls": 1,
+   "parse_failures": 0
+  },
+  {
+   "id": "js-foreach-async-023",
+   "split": "dev",
+   "language": "javascript",
+   "group": "bulk-import",
+   "clean": false,
+   "source": "synthetic",
+   "status": "ok",
+   "tp": 1,
+   "fp": 0,
+   "fn": 0,
+   "duplicates": 0,
+   "near_misses": [],
+   "severity_exact": 0,
+   "severity_within_one": 1,
+   "severity_n": 1,
+   "expected": [
+    {
+     "file": "importRows.js",
+     "anchor": "rows.forEach(async (row) => {",
+     "note": "forEach does not wait for async callbacks, so the function returns before any insert finishes.",
+     "severity": "medium",
+     "category": "business_correctness",
+     "optional": false,
+     "matched": true
+    }
+   ],
+   "predicted": [
+    {
+     "file": "src/import/importRows.js",
+     "line": 5,
+     "severity": "high",
+     "category": "data_integrity",
+     "title": "Incorrect use of async forEach causes race conditions and lost data",
+     "description": "The `forEach` method executes its callback synchronously for all items in the array before any await completes. This means multiple `db.insert(row)` calls will be initiated simultaneously, leading to race conditions where rows may not be inserted in order or at all if the database rejects concurrent writes.",
+     "impact": "Data integrity is compromised; some rows may fail to insert, duplicates may occur, or the returned count of 'saved' rows will be inaccurate because the loop finishes before inserts complete.",
+     "evidence": "rows.forEach(async (row) => {",
+     "suggestion": "Replace `rows.forEach` with a `for...of` loop that uses `await` inside to ensure sequential execution: `for (const row of rows) { await db.insert(row); saved += 1; }`",
+     "grounding": "evidence",
+     "verified": null,
+     "verify_reason": "",
+     "outcome": "tp"
+    }
+   ],
+   "filter_audit": {},
+   "judge_log": [],
+   "latency_s": 7.873,
+   "prompt_tokens": 659,
+   "completion_tokens": 244,
+   "llm_calls": 1,
+   "parse_failures": 0
+  },
+  {
+   "id": "js-admin-guard-024",
+   "split": "dev",
+   "language": "javascript",
+   "group": "project-delete",
+   "clean": false,
+   "source": "synthetic",
+   "status": "ok",
+   "tp": 1,
+   "fp": 0,
+   "fn": 1,
+   "duplicates": 0,
+   "near_misses": [],
+   "severity_exact": 1,
+   "severity_within_one": 1,
+   "severity_n": 1,
+   "expected": [
+    {
+     "file": "permissions.js",
+     "anchor": "user.role = 'admin'",
+     "note": "Assignment (=) instead of comparison (===) in the condition.",
+     "severity": "high",
+     "category": "security",
+     "optional": false,
+     "matched": true
+    },
+    {
+     "file": "projects.js",
+     "anchor": "canDeleteProject(req.user)",
+     "note": "The permission check was removed from the delete route.",
+     "severity": "high",
+     "category": "security",
+     "optional": false,
+     "matched": false
+    }
+   ],
+   "predicted": [
+    {
+     "file": "src/auth/permissions.js",
+     "line": 8,
+     "severity": "high",
+     "category": "business_correctness",
+     "title": "Incorrect assignment instead of comparison operator",
+     "description": "The line uses `=` (assignment) instead of `===` or `==` (comparison). This assigns the string 'admin' to `user.role` and evaluates to true in a boolean context, causing the function to always return true regardless of the actual role.",
+     "impact": "Any user can delete any project because the condition is always true due to the assignment operation.",
+     "evidence": "if (user.role = 'admin') {",
+     "suggestion": "Change `user.role = 'admin'` to `user.role === 'admin'`.",
+     "grounding": "evidence",
+     "verified": null,
+     "verify_reason": "",
+     "outcome": "tp"
+    }
+   ],
+   "filter_audit": {},
+   "judge_log": [],
+   "latency_s": 6.818,
+   "prompt_tokens": 743,
+   "completion_tokens": 198,
+   "llm_calls": 1,
+   "parse_failures": 0
+  },
+  {
+   "id": "js-xss-innerhtml-026",
+   "split": "dev",
+   "language": "javascript",
+   "group": "comment-render",
+   "clean": false,
+   "source": "synthetic",
+   "status": "ok",
+   "tp": 1,
+   "fp": 0,
+   "fn": 0,
+   "duplicates": 0,
+   "near_misses": [],
+   "severity_exact": 1,
+   "severity_within_one": 1,
+   "severity_n": 1,
+   "expected": [
+    {
+     "file": "comments.js",
+     "anchor": "item.innerHTML",
+     "note": "User-controlled author and body are written with innerHTML.",
+     "severity": "high",
+     "category": "security",
+     "optional": false,
+     "matched": true
+    }
+   ],
+   "predicted": [
+    {
+     "file": "src/ui/comments.js",
+     "line": 13,
+     "severity": "high",
+     "category": "security",
+     "title": "Potential XSS vulnerability via innerHTML injection",
+     "description": "Using `innerHTML` to render user-provided data (`comment.author`) allows an attacker to inject arbitrary HTML or JavaScript if the author field is not sanitized. This violates the principle of treating user input as untrusted.",
+     "impact": "An attacker could post a comment with malicious HTML/JS in their name, which would execute when other users view the comment, potentially leading to session hijacking or defacement.",
+     "evidence": "item.innerHTML = '<b>' + comment.author + '</b>: ' + comment.body;",
+     "suggestion": "Replace `innerHTML` with `textContent` and use `<b>` tags explicitly via `createElement` or a safe library like DOMPurify if dynamic styling is required.",
+     "grounding": "evidence",
+     "verified": null,
+     "verify_reason": "",
+     "outcome": "tp"
+    }
+   ],
+   "filter_audit": {},
+   "judge_log": [],
+   "latency_s": 7.201,
+   "prompt_tokens": 646,
+   "completion_tokens": 220,
+   "llm_calls": 1,
+   "parse_failures": 0
+  },
+  {
+   "id": "js-sort-numeric-027",
+   "split": "dev",
+   "language": "javascript",
+   "group": "price-sort",
+   "clean": false,
+   "source": "synthetic",
+   "status": "ok",
+   "tp": 0,
+   "fp": 0,
+   "fn": 1,
+   "duplicates": 0,
+   "near_misses": [],
+   "severity_exact": 0,
+   "severity_within_one": 0,
+   "severity_n": 0,
+   "expected": [
+    {
+     "file": "prices.js",
+     "anchor": ".sort()",
+     "note": "Array.prototype.sort without a comparator sorts numbers as strings.",
+     "severity": "medium",
+     "category": "business_correctness",
+     "optional": false,
+     "matched": false
+    }
+   ],
+   "predicted": [],
+   "filter_audit": {},
+   "judge_log": [],
+   "latency_s": 1.593,
+   "prompt_tokens": 611,
+   "completion_tokens": 25,
+   "llm_calls": 1,
+   "parse_failures": 0
+  },
+  {
+   "id": "ts-clean-interface-028",
+   "split": "dev",
+   "language": "typescript",
+   "group": "user-type",
+   "clean": true,
+   "source": "synthetic",
+   "status": "ok",
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "duplicates": 0,
+   "near_misses": [],
+   "severity_exact": 0,
+   "severity_within_one": 0,
+   "severity_n": 0,
+   "expected": [],
+   "predicted": [],
+   "filter_audit": {},
+   "judge_log": [],
+   "latency_s": 1.962,
+   "prompt_tokens": 660,
+   "completion_tokens": 36,
+   "llm_calls": 1,
+   "parse_failures": 0
+  },
+  {
+   "id": "ts-effect-deps-031",
+   "split": "dev",
+   "language": "typescript",
+   "group": "profile-fetch",
+   "clean": false,
+   "source": "synthetic",
+   "status": "ok",
+   "tp": 1,
+   "fp": 0,
+   "fn": 0,
+   "duplicates": 0,
+   "near_misses": [],
+   "severity_exact": 0,
+   "severity_within_one": 1,
+   "severity_n": 1,
+   "expected": [
+    {
+     "file": "Profile.tsx",
+     "anchor": "}, []);",
+     "note": "The effect's dependency array no longer contains userId.",
+     "severity": "medium",
+     "category": "business_correctness",
+     "optional": false,
+     "matched": true
+    }
+   ],
+   "predicted": [
+    {
+     "file": "src/components/Profile.tsx",
+     "line": 11,
+     "severity": "high",
+     "category": "business_correctness",
+     "title": "Component fails to update when userId prop changes",
+     "description": "The `useEffect` hook is configured with an empty dependency array (`[]`), which means it will only run once after the initial render. Since `fetchUser(userId)` is called inside this effect, the user's profile data will never be fetched or updated if the `userId` prop changes.",
+     "impact": "Users will see a spinner indefinitely after the first load, and their profile information will not reflect any changes to the `userId` prop, breaking the core requirement of showing the correct user's profile.",
+     "evidence": "}, []);",
+     "suggestion": "Change the dependency array back to `[userId]` so the effect re-runs whenever the userId prop updates.",
+     "grounding": "evidence",
+     "verified": null,
+     "verify_reason": "",
+     "outcome": "tp"
+    }
+   ],
+   "filter_audit": {},
+   "judge_log": [],
+   "latency_s": 7.5,
+   "prompt_tokens": 682,
+   "completion_tokens": 227,
+   "llm_calls": 1,
+   "parse_failures": 0
+  },
+  {
+   "id": "go-swallowed-error-032",
+   "split": "dev",
+   "language": "go",
+   "group": "receipt-save",
+   "clean": false,
+   "source": "synthetic",
+   "status": "ok",
+   "tp": 1,
+   "fp": 0,
+   "fn": 0,
+   "duplicates": 0,
+   "near_misses": [],
+   "severity_exact": 0,
+   "severity_within_one": 1,
+   "severity_n": 1,
+   "expected": [
+    {
+     "file": "receipts.go",
+     "anchor": "return nil",
+     "note": "The insert error is logged and then dropped; the function always returns nil.",
+     "severity": "medium",
+     "category": "error_handling",
+     "optional": false,
+     "matched": true
+    }
+   ],
+   "predicted": [
+    {
+     "file": "internal/store/receipts.go",
+     "line": 19,
+     "severity": "high",
+     "category": "error_handling",
+     "title": "Error is not propagated to the caller",
+     "description": "The function signature declares it returns an `error`, but after attempting the database insert, any error logged via `log.Printf` is ignored and `nil` is returned. This violates the contract that errors should be returned if the insert fails.",
+     "impact": "Callers will not know if the receipt save failed, potentially leading to data inconsistency or silent failures in the application logic.",
+     "evidence": "return nil",
+     "suggestion": "Change line 19 to `return err` so that any error from `db.Exec` is returned to the caller.",
+     "grounding": "evidence",
+     "verified": null,
+     "verify_reason": "",
+     "outcome": "tp"
+    }
+   ],
+   "filter_audit": {},
+   "judge_log": [],
+   "latency_s": 6.503,
+   "prompt_tokens": 684,
+   "completion_tokens": 192,
+   "llm_calls": 1,
+   "parse_failures": 0
+  },
+  {
+   "id": "go-data-race-033",
+   "split": "dev",
+   "language": "go",
+   "group": "parallel-count",
+   "clean": false,
+   "source": "synthetic",
+   "status": "ok",
+   "tp": 1,
+   "fp": 0,
+   "fn": 0,
+   "duplicates": 0,
+   "near_misses": [],
+   "severity_exact": 1,
+   "severity_within_one": 1,
+   "severity_n": 1,
+   "expected": [
+    {
+     "file": "count.go",
+     "anchor": "total += s.Count()",
+     "note": "Several goroutines update `total` without synchronisation.",
+     "severity": "high",
+     "category": "concurrency",
+     "optional": false,
+     "matched": true
+    }
+   ],
+   "predicted": [
+    {
+     "file": "internal/shards/count.go",
+     "line": 15,
+     "severity": "high",
+     "category": "concurrency",
+     "title": "Race condition on shared variable 'total'",
+     "description": "The goroutine launched at line 13 writes to `total` (line 15) without any synchronization. Since multiple goroutines execute concurrently and update the same integer variable, this creates a data race.",
+     "impact": "The final count returned by the function will be incorrect due to lost updates or interleaved reads/writes of the shared counter.",
+     "evidence": "total += s.Count()",
+     "suggestion": "Replace `total += s.Count()` with `atomic.AddInt(&total, s.Count())` and initialize `total` as an atomic integer using `sync/atomic`.",
+     "grounding": "evidence",
+     "verified": null,
+     "verify_reason": "",
+     "outcome": "tp"
+    }
+   ],
+   "filter_audit": {},
+   "judge_log": [],
+   "latency_s": 6.918,
+   "prompt_tokens": 715,
+   "completion_tokens": 205,
+   "llm_calls": 1,
+   "parse_failures": 0
+  },
+  {
+   "id": "go-clean-wrap-035",
+   "split": "dev",
+   "language": "go",
+   "group": "user-repo",
+   "clean": true,
+   "source": "synthetic",
+   "status": "ok",
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "duplicates": 0,
+   "near_misses": [],
+   "severity_exact": 0,
+   "severity_within_one": 0,
+   "severity_n": 0,
+   "expected": [],
+   "predicted": [],
+   "filter_audit": {},
+   "judge_log": [],
+   "latency_s": 1.776,
+   "prompt_tokens": 669,
+   "completion_tokens": 27,
+   "llm_calls": 1,
+   "parse_failures": 0
+  },
+  {
+   "id": "sql-update-no-where-037",
+   "split": "dev",
+   "language": "sql",
+   "group": "deactivate-legacy-plans",
+   "clean": false,
+   "source": "synthetic",
+   "status": "ok",
+   "tp": 0,
+   "fp": 0,
+   "fn": 1,
+   "duplicates": 0,
+   "near_misses": [],
+   "severity_exact": 0,
+   "severity_within_one": 0,
+   "severity_n": 0,
+   "expected": [
+    {
+     "file": "V42__deactivate_legacy_plans.sql",
+     "anchor": "UPDATE insurance_plans",
+     "note": "The UPDATE has no WHERE clause.",
+     "severity": "high",
+     "category": "data_integrity",
+     "optional": false,
+     "matched": false
+    }
+   ],
+   "predicted": [],
+   "filter_audit": {},
+   "judge_log": [],
+   "latency_s": 1.898,
+   "prompt_tokens": 628,
+   "completion_tokens": 36,
+   "llm_calls": 1,
+   "parse_failures": 0
+  },
+  {
+   "id": "sql-clean-index-039",
+   "split": "dev",
+   "language": "sql",
+   "group": "claims-index",
+   "clean": true,
+   "source": "synthetic",
+   "status": "ok",
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "duplicates": 0,
+   "near_misses": [],
+   "severity_exact": 0,
+   "severity_within_one": 0,
+   "severity_n": 0,
+   "expected": [],
+   "predicted": [],
+   "filter_audit": {},
+   "judge_log": [],
+   "latency_s": 1.677,
+   "prompt_tokens": 592,
+   "completion_tokens": 31,
+   "llm_calls": 1,
+   "parse_failures": 0
+  },
+  {
+   "id": "sql-join-fanout-040",
+   "split": "dev",
+   "language": "sql",
+   "group": "claim-charges-total",
+   "clean": false,
+   "source": "synthetic",
+   "status": "ok",
+   "tp": 0,
+   "fp": 0,
+   "fn": 1,
+   "duplicates": 0,
+   "near_misses": [],
+   "severity_exact": 0,
+   "severity_within_one": 0,
+   "severity_n": 0,
+   "expected": [
+    {
+     "file": "claim_totals.sql",
+     "anchor": "LEFT JOIN claim_notes n ON n.claim_id = c.id",
+     "note": "Joining two independent one-to-many tables multiplies rows (fan-out) before aggregation.",
+     "severity": "high",
+     "category": "business_correctness",
+     "optional": false,
+     "matched": false
+    }
+   ],
+   "predicted": [],
+   "filter_audit": {},
+   "judge_log": [],
+   "latency_s": 1.902,
+   "prompt_tokens": 683,
+   "completion_tokens": 31,
+   "llm_calls": 1,
+   "parse_failures": 0
+  },
+  {
+   "id": "cs-async-result-041",
+   "split": "dev",
+   "language": "csharp",
+   "group": "eligibility-check",
+   "clean": false,
+   "source": "synthetic",
+   "status": "ok",
+   "tp": 1,
+   "fp": 0,
+   "fn": 0,
+   "duplicates": 0,
+   "near_misses": [],
+   "severity_exact": 1,
+   "severity_within_one": 1,
+   "severity_n": 1,
+   "expected": [
+    {
+     "file": "EligibilityController.cs",
+     "anchor": "CheckAsync(patientId).Result",
+     "note": ".Result blocks on an async call inside an ASP.NET request (sync over async).",
+     "severity": "high",
+     "category": "concurrency",
+     "optional": false,
+     "matched": true
+    }
+   ],
+   "predicted": [
+    {
+     "file": "Controllers/EligibilityController.cs",
+     "line": 24,
+     "severity": "high",
+     "category": "performance",
+     "title": "Blocking the request thread with .Result",
+     "description": "Calling `.Result` on an async method synchronously blocks the current thread until completion. This directly contradicts the requirement that the action must not block request threads.",
+     "impact": "Request threads are blocked during the eligibility check, causing high latency or timeouts for users and preventing other requests from being processed on the same thread pool.",
+     "evidence": "var result = _eligibilityClient.CheckAsync(patientId).Result;",
+     "suggestion": "Remove `.Result` and await `_eligibilityClient.CheckAsync(patientId)` directly to keep the request thread free.",
+     "grounding": "evidence",
+     "verified": null,
+     "verify_reason": "",
+     "outcome": "tp"
+    }
+   ],
+   "filter_audit": {},
+   "judge_log": [],
+   "latency_s": 6.438,
+   "prompt_tokens": 641,
+   "completion_tokens": 193,
+   "llm_calls": 1,
+   "parse_failures": 0
+  },
+  {
+   "id": "cs-connection-leak-042",
+   "split": "dev",
+   "language": "csharp",
+   "group": "report-query",
+   "clean": false,
+   "source": "synthetic",
+   "status": "ok",
+   "tp": 1,
+   "fp": 0,
+   "fn": 0,
+   "duplicates": 0,
+   "near_misses": [],
+   "severity_exact": 0,
+   "severity_within_one": 1,
+   "severity_n": 1,
+   "expected": [
+    {
+     "file": "ReportRepository.cs",
+     "anchor": "var conn = new SqlConnection(connectionString);",
+     "note": "The connection is no longer disposed (the using block was removed).",
+     "severity": "medium",
+     "category": "performance",
+     "optional": false,
+     "matched": true
+    }
+   ],
+   "predicted": [
+    {
+     "file": "Data/ReportRepository.cs",
+     "line": 20,
+     "severity": "high",
+     "category": "error_handling",
+     "title": "Resource leak: Database connection not disposed",
+     "description": "The `using` statement was removed, and the variable `conn` is no longer assigned to a disposable context. If an exception occurs after line 21 (`Fill(conn, rows)`) but before the method returns, or if the method completes normally without explicit disposal, the connection will never be closed, leading to a resource leak.",
+     "impact": "Database connections remain open indefinitely, exhausting available connection pools and potentially causing application failures under load.",
+     "evidence": "var conn = new SqlConnection(connectionString);",
+     "suggestion": "Re-add the `using` statement or explicitly call `conn.Dispose()` after `Fill(conn, rows)`.",
+     "grounding": "evidence",
+     "verified": null,
+     "verify_reason": "",
+     "outcome": "tp"
+    }
+   ],
+   "filter_audit": {},
+   "judge_log": [],
+   "latency_s": 7.071,
+   "prompt_tokens": 689,
+   "completion_tokens": 213,
+   "llm_calls": 1,
+   "parse_failures": 0
+  },
+  {
+   "id": "kt-not-null-assert-045",
+   "split": "dev",
+   "language": "kotlin",
+   "group": "discount-lookup",
+   "clean": false,
+   "source": "synthetic",
+   "status": "ok",
+   "tp": 1,
+   "fp": 0,
+   "fn": 0,
+   "duplicates": 0,
+   "near_misses": [],
+   "severity_exact": 0,
+   "severity_within_one": 1,
+   "severity_n": 1,
+   "expected": [
+    {
+     "file": "Discounts.kt",
+     "anchor": "discounts[tier]!!",
+     "note": "!! on a map lookup throws for a tier that is not in the map.",
+     "severity": "medium",
+     "category": "error_handling",
+     "optional": false,
+     "matched": true
+    }
+   ],
+   "predicted": [
+    {
+     "file": "src/main/kotlin/com/acme/pricing/Discounts.kt",
+     "line": 10,
+     "severity": "high",
+     "category": "error_handling",
+     "title": "Uncaught NullPointerException for unknown tiers",
+     "description": "The `!!` operator forces a non-null element from the map. If `tier` is not found in `discounts`, this throws a `NullPointerException` instead of returning 0 as required by the specification.",
+     "impact": "The application crashes when an unknown customer tier is provided, violating the requirement that unknown tiers get a discount of 0.",
+     "evidence": "return discounts[tier]!!",
+     "suggestion": "Use `discounts[tier] ?: 0` to return 0 for missing keys instead of throwing an exception.",
+     "grounding": "evidence",
+     "verified": null,
+     "verify_reason": "",
+     "outcome": "tp"
+    }
+   ],
+   "filter_audit": {},
+   "judge_log": [],
+   "latency_s": 6.904,
+   "prompt_tokens": 619,
+   "completion_tokens": 208,
+   "llm_calls": 1,
+   "parse_failures": 0
+  },
+  {
+   "id": "kt-clean-copy-046",
+   "split": "dev",
+   "language": "kotlin",
+   "group": "address-update",
+   "clean": true,
+   "source": "synthetic",
+   "status": "ok",
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "duplicates": 0,
+   "near_misses": [],
+   "severity_exact": 0,
+   "severity_within_one": 0,
+   "severity_n": 0,
+   "expected": [],
+   "predicted": [],
+   "filter_audit": {},
+   "judge_log": [],
+   "latency_s": 2.12,
+   "prompt_tokens": 663,
+   "completion_tokens": 40,
+   "llm_calls": 1,
+   "parse_failures": 0
+  },
+  {
+   "id": "kt-integer-division-047",
+   "split": "dev",
+   "language": "kotlin",
+   "group": "progress-percent",
+   "clean": false,
+   "source": "synthetic",
+   "status": "ok",
+   "tp": 0,
+   "fp": 0,
+   "fn": 1,
+   "duplicates": 0,
+   "near_misses": [],
+   "severity_exact": 0,
+   "severity_within_one": 0,
+   "severity_n": 0,
+   "expected": [
+    {
+     "file": "Progress.kt",
+     "anchor": "uploadedBytes / totalBytes * 100",
+     "note": "Long division happens before the multiplication, so the quotient is truncated to 0 (or 1 at completion).",
+     "severity": "medium",
+     "category": "business_correctness",
+     "optional": false,
+     "matched": false
+    },
+    {
+     "file": "Progress.kt",
+     "anchor": "uploadedBytes / totalBytes * 100",
+     "note": "totalBytes == 0 throws ArithmeticException.",
+     "severity": "low",
+     "category": "error_handling",
+     "optional": true,
+     "matched": false
+    }
+   ],
+   "predicted": [],
+   "filter_audit": {},
+   "judge_log": [],
+   "latency_s": 1.746,
+   "prompt_tokens": 627,
+   "completion_tokens": 30,
+   "llm_calls": 1,
+   "parse_failures": 0
+  },
+  {
+   "id": "yaml-hardcoded-secret-048",
+   "split": "dev",
+   "language": "yaml",
+   "group": "payment-gateway-config",
+   "clean": false,
+   "source": "synthetic",
+   "status": "ok",
+   "tp": 0,
+   "fp": 1,
+   "fn": 1,
+   "duplicates": 0,
+   "near_misses": [
+    {
+     "expected": "A production API key is committed in plain text.",
+     "predicted": "Old payment host remains in configuration"
+    }
+   ],
+   "severity_exact": 0,
+   "severity_within_one": 0,
+   "severity_n": 0,
+   "expected": [
+    {
+     "file": "application-prod.yml",
+     "anchor": "api-key:",
+     "note": "A production API key is committed in plain text.",
+     "severity": "high",
+     "category": "security",
+     "optional": false,
+     "matched": false
+    }
+   ],
+   "predicted": [
+    {
+     "file": "src/main/resources/application-prod.yml",
+     "line": 13,
+     "severity": "high",
+     "category": "business_correctness",
+     "title": "Old payment host remains in configuration",
+     "description": "The diff removes only the `timeout-ms` line while keeping the old `host` entry. This leaves the application pointing at the deprecated gateway alongside the new one.",
+     "impact": "The application may attempt to connect to both the old and new payment gateways, causing connection failures, duplicate transactions, or routing logic errors depending on how the payment client handles multiple hosts.",
+     "evidence": "-   host: https://pay-old.example.com",
+     "suggestion": "Remove the line containing `host: https://pay-old.example.com` so that only the new host remains.",
+     "grounding": "evidence",
+     "verified": null,
+     "verify_reason": "",
+     "outcome": "fp"
+    }
+   ],
+   "filter_audit": {},
+   "judge_log": [],
+   "latency_s": 6.629,
+   "prompt_tokens": 642,
+   "completion_tokens": 200,
+   "llm_calls": 1,
+   "parse_failures": 0
+  },
+  {
+   "id": "docs-clean-readme-049",
+   "split": "dev",
+   "language": "markdown",
+   "group": "dry-run-docs",
+   "clean": true,
+   "source": "synthetic",
+   "status": "ok",
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "duplicates": 0,
+   "near_misses": [],
+   "severity_exact": 0,
+   "severity_within_one": 0,
+   "severity_n": 0,
+   "expected": [],
+   "predicted": [],
+   "filter_audit": {},
+   "judge_log": [],
+   "latency_s": 1.732,
+   "prompt_tokens": 645,
+   "completion_tokens": 28,
+   "llm_calls": 1,
+   "parse_failures": 0
+  }
+ ]
+}

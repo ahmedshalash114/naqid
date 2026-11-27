@@ -1,0 +1,12 @@
+diff --git a/internal/store/receipts.go b/internal/store/receipts.go
+--- a/internal/store/receipts.go
++++ b/internal/store/receipts.go
+@@ -14,3 +14,7 @@
+ func SaveReceipt(db *sql.DB, r Receipt) error {
+-	return errors.New("not implemented")
++	_, err := db.Exec("INSERT INTO receipts (id, total) VALUES (?, ?)", r.ID, r.Total)
++	if err != nil {
++		log.Printf("save receipt: %v", err)
++	}
++	return nil
+ }

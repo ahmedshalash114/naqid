@@ -1,0 +1,13 @@
+diff --git a/src/users/fullName.ts b/src/users/fullName.ts
+--- a/src/users/fullName.ts
++++ b/src/users/fullName.ts
+@@ -1,3 +1,8 @@
+-export function fullName(user: { first: string; last: string }): string {
++interface NamedUser {
++  first: string;
++  last: string;
++}
++
++export function fullName(user: NamedUser): string {
+   return `${user.first} ${user.last}`;
+ }

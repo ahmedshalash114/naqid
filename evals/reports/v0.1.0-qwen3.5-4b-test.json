@@ -1,0 +1,930 @@
+{
+ "meta": {
+  "label": "qwen3.5:4b, test split",
+  "created": "2026-11-26T22:32:36Z",
+  "naqid_version": "0.1.0",
+  "reviewer": {
+   "reviewer": "naqid",
+   "prompt_version": "62cd45f8a7",
+   "model": "ollama/qwen3.5:4b",
+   "temperature": 0.0,
+   "context_tokens": 8192,
+   "max_output_tokens": 2000,
+   "reasoning": "off",
+   "verify": false,
+   "require_evidence": false,
+   "max_findings": 10,
+   "min_severity": "low"
+  },
+  "splits": [
+   "test"
+  ],
+  "tolerance_lines": 3,
+  "judge": false,
+  "dataset_hash": {
+   "test": "f2899ec372d92463"
+  }
+ },
+ "summary": {
+  "cases": 15,
+  "scored": 15,
+  "errors": 0,
+  "pending": 0,
+  "overall": {
+   "tp": 6,
+   "fp": 0,
+   "fn": 5,
+   "precision": {
+    "value": 1.0,
+    "k": 6,
+    "n": 6,
+    "ci95": [
+     0.6097,
+     1.0
+    ]
+   },
+   "recall": {
+    "value": 0.5455,
+    "k": 6,
+    "n": 11,
+    "ci95": [
+     0.2801,
+     0.7873
+    ]
+   },
+   "f1": 0.7059
+  },
+  "false_positives_per_case": 0.0,
+  "clean_cases": {
+   "n": 4,
+   "with_false_alarm": 0,
+   "false_alarm_rate": {
+    "value": 0.0,
+    "k": 0,
+    "n": 4,
+    "ci95": [
+     0.0,
+     0.4899
+    ]
+   }
+  },
+  "recall_by_severity": {
+   "high": {
+    "value": 0.6667,
+    "k": 4,
+    "n": 6,
+    "ci95": [
+     0.3,
+     0.9032
+    ]
+   },
+   "medium": {
+    "value": 0.4,
+    "k": 2,
+    "n": 5,
+    "ci95": [
+     0.1176,
+     0.7693
+    ]
+   }
+  },
+  "recall_by_category": {
+   "business_correctness": {
+    "value": 0.5,
+    "k": 2,
+    "n": 4,
+    "ci95": [
+     0.15,
+     0.85
+    ]
+   },
+   "error_handling": {
+    "value": 0.0,
+    "k": 0,
+    "n": 2,
+    "ci95": [
+     0.0,
+     0.6576
+    ]
+   },
+   "performance": {
+    "value": 1.0,
+    "k": 1,
+    "n": 1,
+    "ci95": [
+     0.2065,
+     1.0
+    ]
+   },
+   "security": {
+    "value": 0.75,
+    "k": 3,
+    "n": 4,
+    "ci95": [
+     0.3006,
+     0.9544
+    ]
+   }
+  },
+  "by_language": {
+   "csharp": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 1,
+    "precision": {
+     "value": null,
+     "k": 0,
+     "n": 0,
+     "ci95": null
+    },
+    "recall": {
+     "value": 0.0,
+     "k": 0,
+     "n": 1,
+     "ci95": [
+      0.0,
+      0.7935
+     ]
+    },
+    "f1": null,
+    "cases": 2
+   },
+   "go": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 1,
+    "precision": {
+     "value": 1.0,
+     "k": 1,
+     "n": 1,
+     "ci95": [
+      0.2065,
+      1.0
+     ]
+    },
+    "recall": {
+     "value": 0.5,
+     "k": 1,
+     "n": 2,
+     "ci95": [
+      0.0945,
+      0.9055
+     ]
+    },
+    "f1": 0.6667,
+    "cases": 2
+   },
+   "java": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 1,
+    "precision": {
+     "value": 1.0,
+     "k": 2,
+     "n": 2,
+     "ci95": [
+      0.3424,
+      1.0
+     ]
+    },
+    "recall": {
+     "value": 0.6667,
+     "k": 2,
+     "n": 3,
+     "ci95": [
+      0.2077,
+      0.9385
+     ]
+    },
+    "f1": 0.8,
+    "cases": 4
+   },
+   "javascript": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "precision": {
+     "value": 1.0,
+     "k": 1,
+     "n": 1,
+     "ci95": [
+      0.2065,
+      1.0
+     ]
+    },
+    "recall": {
+     "value": 1.0,
+     "k": 1,
+     "n": 1,
+     "ci95": [
+      0.2065,
+      1.0
+     ]
+    },
+    "f1": 1.0,
+    "cases": 2
+   },
+   "python": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "precision": {
+     "value": 1.0,
+     "k": 2,
+     "n": 2,
+     "ci95": [
+      0.3424,
+      1.0
+     ]
+    },
+    "recall": {
+     "value": 1.0,
+     "k": 2,
+     "n": 2,
+     "ci95": [
+      0.3424,
+      1.0
+     ]
+    },
+    "f1": 1.0,
+    "cases": 3
+   },
+   "sql": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 1,
+    "precision": {
+     "value": null,
+     "k": 0,
+     "n": 0,
+     "ci95": null
+    },
+    "recall": {
+     "value": 0.0,
+     "k": 0,
+     "n": 1,
+     "ci95": [
+      0.0,
+      0.7935
+     ]
+    },
+    "f1": null,
+    "cases": 1
+   },
+   "typescript": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 1,
+    "precision": {
+     "value": null,
+     "k": 0,
+     "n": 0,
+     "ci95": null
+    },
+    "recall": {
+     "value": 0.0,
+     "k": 0,
+     "n": 1,
+     "ci95": [
+      0.0,
+      0.7935
+     ]
+    },
+    "f1": null,
+    "cases": 1
+   }
+  },
+  "severity_agreement": {
+   "exact": {
+    "value": 0.6667,
+    "k": 4,
+    "n": 6,
+    "ci95": [
+     0.3,
+     0.9032
+    ]
+   },
+   "within_one": {
+    "value": 1.0,
+    "k": 6,
+    "n": 6,
+    "ci95": [
+     0.6097,
+     1.0
+    ]
+   }
+  },
+  "duplicates": 0,
+  "near_misses": 0,
+  "latency_s": {
+   "p50": 2.7,
+   "p90": 9.3,
+   "total": 85.0
+  },
+  "tokens": {
+   "prompt": 10141,
+   "completion": 2170
+  },
+  "llm_calls": 15,
+  "parse_failures": 0,
+  "filter_audit": {}
+ },
+ "cases": [
+  {
+   "id": "java-pagination-006",
+   "split": "test",
+   "language": "java",
+   "group": "pagination",
+   "clean": false,
+   "source": "synthetic",
+   "status": "ok",
+   "tp": 0,
+   "fp": 0,
+   "fn": 1,
+   "duplicates": 0,
+   "near_misses": [],
+   "severity_exact": 0,
+   "severity_within_one": 0,
+   "severity_n": 0,
+   "expected": [
+    {
+     "file": "InvoiceService.java",
+     "anchor": "page * size",
+     "note": "Offset is page * size although pages are 1-based; it should be (page - 1) * size.",
+     "severity": "medium",
+     "category": "business_correctness",
+     "optional": false,
+     "matched": false
+    }
+   ],
+   "predicted": [],
+   "filter_audit": {},
+   "judge_log": [],
+   "latency_s": 2.161,
+   "prompt_tokens": 650,
+   "completion_tokens": 36,
+   "llm_calls": 1,
+   "parse_failures": 0
+  },
+  {
+   "id": "java-bigdecimal-equals-007",
+   "split": "test",
+   "language": "java",
+   "group": "zero-balance",
+   "clean": false,
+   "source": "synthetic",
+   "status": "ok",
+   "tp": 1,
+   "fp": 0,
+   "fn": 0,
+   "duplicates": 0,
+   "near_misses": [],
+   "severity_exact": 0,
+   "severity_within_one": 1,
+   "severity_n": 1,
+   "expected": [
+    {
+     "file": "AccountPolicy.java",
+     "anchor": "equals(BigDecimal.ZERO)",
+     "note": "BigDecimal.equals compares scale as well as value, so 0.00 is not equal to BigDecimal.ZERO.",
+     "severity": "medium",
+     "category": "business_correctness",
+     "optional": false,
+     "matched": true
+    }
+   ],
+   "predicted": [
+    {
+     "file": "src/main/java/com/acme/bank/AccountPolicy.java",
+     "line": 22,
+     "severity": "high",
+     "category": "business_correctness",
+     "title": "Fails to close accounts with balances like 0.0 or 0.00",
+     "description": "The requirement states that an account should be closable if its balance is zero regardless of scale (0, 0.0, 0.00). However, BigDecimal.equals() only returns true if both magnitude and scale are identical. Therefore, a balance of 0.0 or 0.00 will not equal BigDecimal.ZERO (which has scale 0), preventing the account from being closed even though its value is zero.",
+     "impact": "Users with balances formatted as 0.0 or 0.00 cannot close their accounts, violating the business rule that any zero balance should allow closure.",
+     "evidence": "return account.getBalance().equals(BigDecimal.ZERO);",
+     "suggestion": "Use account.getBalance().signum() == 0 to check if the numeric value is zero regardless of scale.",
+     "grounding": "evidence",
+     "verified": null,
+     "verify_reason": "",
+     "outcome": "tp"
+    }
+   ],
+   "filter_audit": {},
+   "judge_log": [],
+   "latency_s": 9.705,
+   "prompt_tokens": 641,
+   "completion_tokens": 273,
+   "llm_calls": 1,
+   "parse_failures": 0
+  },
+  {
+   "id": "java-clean-nullsafe-011",
+   "split": "test",
+   "language": "java",
+   "group": "display-name",
+   "clean": true,
+   "source": "synthetic",
+   "status": "ok",
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "duplicates": 0,
+   "near_misses": [],
+   "severity_exact": 0,
+   "severity_within_one": 0,
+   "severity_n": 0,
+   "expected": [],
+   "predicted": [],
+   "filter_audit": {},
+   "judge_log": [],
+   "latency_s": 2.142,
+   "prompt_tokens": 717,
+   "completion_tokens": 30,
+   "llm_calls": 1,
+   "parse_failures": 0
+  },
+  {
+   "id": "java-date-boundary-012",
+   "split": "test",
+   "language": "java",
+   "group": "timely-filing",
+   "clean": false,
+   "source": "synthetic",
+   "status": "ok",
+   "tp": 1,
+   "fp": 0,
+   "fn": 0,
+   "duplicates": 0,
+   "near_misses": [],
+   "severity_exact": 1,
+   "severity_within_one": 1,
+   "severity_n": 1,
+   "expected": [
+    {
+     "file": "TimelyFilingRule.java",
+     "anchor": "filedOn.isBefore(deadline)",
+     "note": "isBefore excludes the deadline day itself, but day 90 must count as timely.",
+     "severity": "high",
+     "category": "business_correctness",
+     "optional": false,
+     "matched": true
+    }
+   ],
+   "predicted": [
+    {
+     "file": "src/main/java/com/acme/claims/TimelyFilingRule.java",
+     "line": 16,
+     "severity": "high",
+     "category": "business_correctness",
+     "title": "Incorrectly excludes claims filed on the 90th day",
+     "description": "The requirement states that a claim filed on day 90 is still timely. The code uses `isBefore`, which returns false if `filedOn` equals `deadline`. Since `deadline` is calculated as `dateOfService.plusDays(90)`, a file date equal to the deadline will be considered untimely.",
+     "impact": "Claims filed exactly 90 days after service are incorrectly rejected, violating the stated requirement that day 90 is inclusive.",
+     "evidence": "return filedOn.isBefore(deadline);",
+     "suggestion": "Change `isBefore` to `isBeforeOrEqual` (or `isBefore(deadline.plusDays(1))`) to include the deadline date.",
+     "grounding": "evidence",
+     "verified": null,
+     "verify_reason": "",
+     "outcome": "tp"
+    }
+   ],
+   "filter_audit": {},
+   "judge_log": [],
+   "latency_s": 8.692,
+   "prompt_tokens": 663,
+   "completion_tokens": 244,
+   "llm_calls": 1,
+   "parse_failures": 0
+  },
+  {
+   "id": "py-sql-fstring-016",
+   "split": "test",
+   "language": "python",
+   "group": "customer-orders-report",
+   "clean": false,
+   "source": "synthetic",
+   "status": "ok",
+   "tp": 1,
+   "fp": 0,
+   "fn": 0,
+   "duplicates": 0,
+   "near_misses": [],
+   "severity_exact": 1,
+   "severity_within_one": 1,
+   "severity_n": 1,
+   "expected": [
+    {
+     "file": "orders.py",
+     "anchor": "customer_email = '{email}'",
+     "note": "The email is interpolated into the SQL text with an f-string.",
+     "severity": "high",
+     "category": "security",
+     "optional": false,
+     "matched": true
+    }
+   ],
+   "predicted": [
+    {
+     "file": "app/reports/orders.py",
+     "line": 9,
+     "severity": "high",
+     "category": "security",
+     "title": "SQL injection vulnerability",
+     "description": "The email parameter is directly interpolated into the SQL query string without any sanitization or parameterized binding, allowing an attacker to inject arbitrary SQL commands.",
+     "impact": "An attacker can manipulate the query to read, modify, or delete data in the orders table, potentially exposing sensitive information or causing data loss.",
+     "evidence": "query = f\"SELECT id, total FROM orders WHERE customer_email = '{email}'\"",
+     "suggestion": "Use a parameterized query with placeholders (e.g., ?) and pass the email as a separate argument to execute(), rather than string formatting.",
+     "grounding": "evidence",
+     "verified": null,
+     "verify_reason": "",
+     "outcome": "tp"
+    }
+   ],
+   "filter_audit": {},
+   "judge_log": [],
+   "latency_s": 7.006,
+   "prompt_tokens": 658,
+   "completion_tokens": 192,
+   "llm_calls": 1,
+   "parse_failures": 0
+  },
+  {
+   "id": "py-path-traversal-019",
+   "split": "test",
+   "language": "python",
+   "group": "attachment-download",
+   "clean": false,
+   "source": "synthetic",
+   "status": "ok",
+   "tp": 1,
+   "fp": 0,
+   "fn": 0,
+   "duplicates": 0,
+   "near_misses": [],
+   "severity_exact": 1,
+   "severity_within_one": 1,
+   "severity_n": 1,
+   "expected": [
+    {
+     "file": "attachments.py",
+     "anchor": "os.path.join(UPLOAD_DIR, name)",
+     "note": "The user-supplied name is joined to the upload directory without validation.",
+     "severity": "high",
+     "category": "security",
+     "optional": false,
+     "matched": true
+    }
+   ],
+   "predicted": [
+    {
+     "file": "app/web/attachments.py",
+     "line": 14,
+     "severity": "high",
+     "category": "security",
+     "title": "Path traversal vulnerability via unvalidated filename",
+     "description": "The code directly uses the `name` parameter from the URL path to construct a file path without any validation or sanitization. An attacker could supply a path like \"../../etc/passwd\" to read arbitrary files outside the intended uploads directory.",
+     "impact": "An attacker can access sensitive system files, steal credentials, or execute code if the uploaded files are executable, leading to complete system compromise.",
+     "evidence": "path = os.path.join(UPLOAD_DIR, name)",
+     "suggestion": "Validate that `name` only contains safe characters (e.g., alphanumeric and underscores) or use a whitelist of allowed filenames before joining it with the directory path.",
+     "grounding": "evidence",
+     "verified": null,
+     "verify_reason": "",
+     "outcome": "tp"
+    }
+   ],
+   "filter_audit": {},
+   "judge_log": [],
+   "latency_s": 7.429,
+   "prompt_tokens": 656,
+   "completion_tokens": 204,
+   "llm_calls": 1,
+   "parse_failures": 0
+  },
+  {
+   "id": "ts-null-deref-025",
+   "split": "test",
+   "language": "typescript",
+   "group": "shipping-label",
+   "clean": false,
+   "source": "synthetic",
+   "status": "ok",
+   "tp": 0,
+   "fp": 0,
+   "fn": 1,
+   "duplicates": 0,
+   "near_misses": [],
+   "severity_exact": 0,
+   "severity_within_one": 0,
+   "severity_n": 0,
+   "expected": [
+    {
+     "file": "label.ts",
+     "anchor": "order.customer.address ??",
+     "note": "order.customer is dereferenced without a guard; ?? only covers a missing address, not a missing customer.",
+     "severity": "medium",
+     "category": "error_handling",
+     "optional": false,
+     "matched": false
+    }
+   ],
+   "predicted": [],
+   "filter_audit": {},
+   "judge_log": [],
+   "latency_s": 2.115,
+   "prompt_tokens": 647,
+   "completion_tokens": 35,
+   "llm_calls": 1,
+   "parse_failures": 0
+  },
+  {
+   "id": "js-clean-const-029",
+   "split": "test",
+   "language": "javascript",
+   "group": "tax-calc",
+   "clean": true,
+   "source": "synthetic",
+   "status": "ok",
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "duplicates": 0,
+   "near_misses": [],
+   "severity_exact": 0,
+   "severity_within_one": 0,
+   "severity_n": 0,
+   "expected": [],
+   "predicted": [],
+   "filter_audit": {},
+   "judge_log": [],
+   "latency_s": 2.044,
+   "prompt_tokens": 659,
+   "completion_tokens": 34,
+   "llm_calls": 1,
+   "parse_failures": 0
+  },
+  {
+   "id": "js-jwt-decode-030",
+   "split": "test",
+   "language": "javascript",
+   "group": "auth-middleware",
+   "clean": false,
+   "source": "synthetic",
+   "status": "ok",
+   "tp": 1,
+   "fp": 0,
+   "fn": 0,
+   "duplicates": 0,
+   "near_misses": [],
+   "severity_exact": 1,
+   "severity_within_one": 1,
+   "severity_n": 1,
+   "expected": [
+    {
+     "file": "authenticate.js",
+     "anchor": "jwt.decode(token)",
+     "note": "jwt.decode does not check the signature or the expiry; jwt.verify was removed.",
+     "severity": "high",
+     "category": "security",
+     "optional": false,
+     "matched": true
+    }
+   ],
+   "predicted": [
+    {
+     "file": "src/middleware/authenticate.js",
+     "line": 6,
+     "severity": "high",
+     "category": "security",
+     "title": "Missing secret key validation allows tampered tokens",
+     "description": "Using jwt.decode instead of jwt.verify means the token is decoded without checking if it was signed with the correct secret. An attacker can forge a valid JWT by changing the claims, as long as they know the algorithm (e.g., HS256) and potentially guess or reuse an old secret.",
+     "impact": "The authentication middleware no longer rejects tampered tokens, allowing unauthorized users to impersonate legitimate ones.",
+     "evidence": "const payload = jwt.decode(token);",
+     "suggestion": "Replace jwt.decode with jwt.verify(token, process.env.JWT_SECRET) to ensure the token was signed with the expected secret.",
+     "grounding": "evidence",
+     "verified": null,
+     "verify_reason": "",
+     "outcome": "tp"
+    }
+   ],
+   "filter_audit": {},
+   "judge_log": [],
+   "latency_s": 7.394,
+   "prompt_tokens": 710,
+   "completion_tokens": 196,
+   "llm_calls": 1,
+   "parse_failures": 0
+  },
+  {
+   "id": "go-defer-in-loop-034",
+   "split": "test",
+   "language": "go",
+   "group": "log-merge",
+   "clean": false,
+   "source": "synthetic",
+   "status": "ok",
+   "tp": 1,
+   "fp": 0,
+   "fn": 0,
+   "duplicates": 0,
+   "near_misses": [],
+   "severity_exact": 0,
+   "severity_within_one": 1,
+   "severity_n": 1,
+   "expected": [
+    {
+     "file": "merge.go",
+     "anchor": "defer f.Close()",
+     "note": "defer inside the loop keeps every file open until Merge returns.",
+     "severity": "medium",
+     "category": "performance",
+     "optional": false,
+     "matched": true
+    }
+   ],
+   "predicted": [
+    {
+     "file": "internal/logs/merge.go",
+     "line": 16,
+     "severity": "low",
+     "category": "maintainability",
+     "title": "Resource leak on early return or panic within the loop body",
+     "description": "The `defer` statement is placed after opening the file but before any potential error handling inside the loop. If `os.Open` succeeds and `io.Copy` fails, the code returns immediately without executing the defer for that specific file instance because the function exits the current iteration's scope before reaching the defer execution point in some contexts (though Go guarantees defer runs on function exit, the placement here means if an error occurs after opening but before copy, the close still happens. However, the critical issue is that if `os.Open` itself fails or panics later in the loop, the file opened in previous iterations might not be closed if the loop continues incorrectly, but more importantly, the original code had explicit closes which ensured closure even on errors. The real defect here is subtle: if `io.Copy` returns an error, the function returns immediately. The defer will run when the function exits, so that part is okay. Wait, let's re-evaluate. Actually, the main issue is not a leak but potential double-close or ordering issues if this pattern were reused incorrectly, but strictly for this diff: The original code called `f.Close()` explicitly after `io.Copy` on error. The new code uses `defer`. In Go, `defer` runs when the function exits. So if `Merge` returns due to an error in `io.Copy`, the defer will run and close the file. This seems correct. Is there a race condition? No. Is there a leak? No, because defer ensures closure. Wait, maybe the issue is that `defer` is inside the loop, so each iteration has its own defer. That's fine. What if `os.Open` fails? The error is returned immediately, and no file was opened, so no close needed. What if `io.Copy` succeeds? The file is closed by defer. This looks correct. Is there any scenario where a file is not closed? Only if the function panics before the defer runs, but that's true for both versions. Let me reconsider the requirement: 'Concatenate many log files'. If thousands of files are processed, and one fails, the loop continues? No, the code returns on error. So only one file is processed per call. The defer ensures closure. Is there a performance hit? Defer adds negligible overhead. Maybe the issue is that if `io.Copy` writes partial data and then fails, the file handle is closed, which is correct. I'm struggling to find a concrete defect here. Let me check the diff again. The original code had two closes: one after `io.Copy` on error, and one at the end of the loop. The new code has one defer per iteration. If an error occurs in `io.Copy`, the function returns, and the defer runs. This is correct. Is there a case where the file is not closed? No. Maybe the issue is that if the user passes an empty slice, nothing happens, which is fine. I think this change is sound. There might be no defects.",
+     "impact": "None identified; the change appears to maintain correct resource management.",
+     "evidence": "defer f.Close()",
+     "suggestion": "The change is functionally equivalent and safe in Go due to defer semantics. No fix needed.",
+     "grounding": "evidence",
+     "verified": null,
+     "verify_reason": "",
+     "outcome": "tp"
+    }
+   ],
+   "filter_audit": {},
+   "judge_log": [],
+   "latency_s": 24.774,
+   "prompt_tokens": 722,
+   "completion_tokens": 755,
+   "llm_calls": 1,
+   "parse_failures": 0
+  },
+  {
+   "id": "go-nil-map-036",
+   "split": "test",
+   "language": "go",
+   "group": "tag-index",
+   "clean": false,
+   "source": "synthetic",
+   "status": "ok",
+   "tp": 0,
+   "fp": 0,
+   "fn": 1,
+   "duplicates": 0,
+   "near_misses": [],
+   "severity_exact": 0,
+   "severity_within_one": 0,
+   "severity_n": 0,
+   "expected": [
+    {
+     "file": "index.go",
+     "anchor": "var index map[string][]int",
+     "note": "The map is declared but never initialised with make.",
+     "severity": "high",
+     "category": "error_handling",
+     "optional": false,
+     "matched": false
+    }
+   ],
+   "predicted": [],
+   "filter_audit": {},
+   "judge_log": [],
+   "latency_s": 2.159,
+   "prompt_tokens": 681,
+   "completion_tokens": 30,
+   "llm_calls": 1,
+   "parse_failures": 0
+  },
+  {
+   "id": "sql-left-join-filter-038",
+   "split": "test",
+   "language": "sql",
+   "group": "patient-payments-report",
+   "clean": false,
+   "source": "synthetic",
+   "status": "ok",
+   "tp": 0,
+   "fp": 0,
+   "fn": 1,
+   "duplicates": 0,
+   "near_misses": [],
+   "severity_exact": 0,
+   "severity_within_one": 0,
+   "severity_n": 0,
+   "expected": [
+    {
+     "file": "patient_payments.sql",
+     "anchor": "WHERE pay.paid_on >= '2026-01-01'",
+     "note": "Filtering the right-hand table in WHERE turns the LEFT JOIN into an inner join; the date filter belongs in the ON clause.",
+     "severity": "medium",
+     "category": "business_correctness",
+     "optional": false,
+     "matched": false
+    }
+   ],
+   "predicted": [],
+   "filter_audit": {},
+   "judge_log": [],
+   "latency_s": 2.703,
+   "prompt_tokens": 709,
+   "completion_tokens": 46,
+   "llm_calls": 1,
+   "parse_failures": 0
+  },
+  {
+   "id": "cs-clean-interpolation-043",
+   "split": "test",
+   "language": "csharp",
+   "group": "greeting",
+   "clean": true,
+   "source": "synthetic",
+   "status": "ok",
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "duplicates": 0,
+   "near_misses": [],
+   "severity_exact": 0,
+   "severity_within_one": 0,
+   "severity_n": 0,
+   "expected": [],
+   "predicted": [],
+   "filter_audit": {},
+   "judge_log": [],
+   "latency_s": 1.915,
+   "prompt_tokens": 635,
+   "completion_tokens": 26,
+   "llm_calls": 1,
+   "parse_failures": 0
+  },
+  {
+   "id": "cs-allow-anonymous-044",
+   "split": "test",
+   "language": "csharp",
+   "group": "billing-export",
+   "clean": false,
+   "source": "synthetic",
+   "status": "ok",
+   "tp": 0,
+   "fp": 0,
+   "fn": 1,
+   "duplicates": 0,
+   "near_misses": [],
+   "severity_exact": 0,
+   "severity_within_one": 0,
+   "severity_n": 0,
+   "expected": [
+    {
+     "file": "StatementController.cs",
+     "anchor": "[AllowAnonymous]",
+     "note": "The new action is marked [AllowAnonymous] instead of requiring the Billing role.",
+     "severity": "high",
+     "category": "security",
+     "optional": false,
+     "matched": false
+    }
+   ],
+   "predicted": [],
+   "filter_audit": {},
+   "judge_log": [],
+   "latency_s": 2.043,
+   "prompt_tokens": 720,
+   "completion_tokens": 26,
+   "llm_calls": 1,
+   "parse_failures": 0
+  },
+  {
+   "id": "py-clean-tests-050",
+   "split": "test",
+   "language": "python",
+   "group": "truncate-tests",
+   "clean": true,
+   "source": "synthetic",
+   "status": "ok",
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "duplicates": 0,
+   "near_misses": [],
+   "severity_exact": 0,
+   "severity_within_one": 0,
+   "severity_n": 0,
+   "expected": [],
+   "predicted": [],
+   "filter_audit": {},
+   "judge_log": [],
+   "latency_s": 2.698,
+   "prompt_tokens": 673,
+   "completion_tokens": 43,
+   "llm_calls": 1,
+   "parse_failures": 0
+  }
+ ]
+}

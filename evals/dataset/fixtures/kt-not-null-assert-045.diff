@@ -1,0 +1,8 @@
+diff --git a/src/main/kotlin/com/acme/pricing/Discounts.kt b/src/main/kotlin/com/acme/pricing/Discounts.kt
+--- a/src/main/kotlin/com/acme/pricing/Discounts.kt
++++ b/src/main/kotlin/com/acme/pricing/Discounts.kt
+@@ -9,3 +9,3 @@
+ fun discountFor(tier: String): Int {
+-    return 0
++    return discounts[tier]!!
+ }

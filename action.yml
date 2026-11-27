@@ -1,0 +1,66 @@
+name: "naqid code review"
+description: "Eval-first AI code review for pull requests. Works with local models (Ollama, LM Studio, vLLM) and hosted APIs. Advisory only: never approves or merges."
+author: "Ahmed Shalash"
+branding:
+  icon: "search"
+  color: "green"
+
+inputs:
+  model:
+    description: "provider/model, e.g. ollama/qwen2.5-coder:7b, openai/<model>, anthropic/<model>, compatible/<model>"
+    required: true
+  base-url:
+    description: "Override the provider endpoint (required for compatible/<model>)"
+    required: false
+    default: ""
+  mode:
+    description: "shadow = write the review to the job summary only; comment = also post one COMMENT review on the PR"
+    required: false
+    default: "shadow"
+  verify:
+    description: "Run the skeptic pass on each finding (true/false)"
+    required: false
+    default: "false"
+  fail-on:
+    description: "Fail the job when a finding at or above this severity is reported (low, medium, high). Empty = never fail."
+    required: false
+    default: ""
+  extra-args:
+    description: "Extra arguments passed to `naqid review`"
+    required: false
+    default: ""
+  github-token:
+    description: "Token used to read the PR and, in comment mode, to post the review"
+    required: false
+    default: ${{ github.token }}
+
+runs:
+  using: "composite"
+  steps:
+    - uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+    - name: Install naqid
+      shell: bash
+      run: python -m pip install --quiet "${{ github.action_path }}"
+    - name: Review the pull request
+      shell: bash
+      env:
+        GITHUB_TOKEN: ${{ inputs.github-token }}
+        NAQID_MODEL: ${{ inputs.model }}
+        NAQID_BASE_URL: ${{ inputs.base-url }}
+        NAQID_MODE: ${{ inputs.mode }}
+        NAQID_VERIFY: ${{ inputs.verify }}
+        NAQID_FAIL_ON: ${{ inputs.fail-on }}
+        NAQID_EXTRA: ${{ inputs.extra-args }}
+        PR_URL: ${{ github.event.pull_request.html_url }}
+      run: |
+        if [ -z "$PR_URL" ]; then
+          echo "naqid: this action runs on pull_request events" >&2
+          exit 1
+        fi
+        args=(review --pr "$PR_URL" --mode "$NAQID_MODE" --post --format github)
+        if [ "$NAQID_VERIFY" = "true" ]; then args+=(--verify); fi
+        if [ -n "$NAQID_FAIL_ON" ]; then args+=(--fail-on "$NAQID_FAIL_ON"); fi
+        # shellcheck disable=SC2086
+        naqid "${args[@]}" $NAQID_EXTRA

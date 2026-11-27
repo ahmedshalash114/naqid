@@ -1,0 +1,11 @@
+diff --git a/app/users/queries.py b/app/users/queries.py
+--- a/app/users/queries.py
++++ b/app/users/queries.py
+@@ -12,6 +12,2 @@
+ def active_emails(users):
+-    result = []
+-    for user in users:
+-        if user.is_active:
+-            result.append(user.email)
+-    return result
++    return [user.email for user in users if user.is_active]

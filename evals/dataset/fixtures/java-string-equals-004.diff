@@ -1,0 +1,12 @@
+diff --git a/src/main/java/com/acme/claims/BatchBuilder.java b/src/main/java/com/acme/claims/BatchBuilder.java
+--- a/src/main/java/com/acme/claims/BatchBuilder.java
++++ b/src/main/java/com/acme/claims/BatchBuilder.java
+@@ -18,7 +18,7 @@
+     public List<Claim> buildBatch(List<Claim> claims) {
+         List<Claim> batch = new ArrayList<>();
+         for (Claim claim : claims) {
+-            if (claim.isVoid()) {
++            if (claim.getStatus() == "VOID") {
+                 continue;
+             }
+             batch.add(claim);

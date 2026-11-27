@@ -1,0 +1,13 @@
+diff --git a/src/billing/tax.js b/src/billing/tax.js
+--- a/src/billing/tax.js
++++ b/src/billing/tax.js
+@@ -1,7 +1,5 @@
+-var TAX_RATE = 0.14;
++const TAX_RATE = 0.14;
+ 
+-function withTax(amount) {
+-  return amount + amount * TAX_RATE;
+-}
++const withTax = (amount) => amount + amount * TAX_RATE;
+ 
+ module.exports = { withTax };

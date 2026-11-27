@@ -1,0 +1,13 @@
+diff --git a/README.md b/README.md
+--- a/README.md
++++ b/README.md
+@@ -18,5 +18,9 @@
+ ## Usage
+ 
+     importer run --source orders.csv
+ 
++Add `--dry-run` to validate the file without writing anything:
++
++    importer run --source orders.csv --dry-run
++
+ ## Configuration

@@ -1,0 +1,17 @@
+diff --git a/Data/ReportRepository.cs b/Data/ReportRepository.cs
+--- a/Data/ReportRepository.cs
++++ b/Data/ReportRepository.cs
+@@ -17,10 +17,8 @@
+         public List<ReportRow> Load(string connectionString)
+         {
+             var rows = new List<ReportRow>();
+-            using (var conn = new SqlConnection(connectionString))
+-            {
+-                conn.Open();
+-                Fill(conn, rows);
+-            }
++            var conn = new SqlConnection(connectionString);
++            conn.Open();
++            Fill(conn, rows);
+             return rows;
+         }

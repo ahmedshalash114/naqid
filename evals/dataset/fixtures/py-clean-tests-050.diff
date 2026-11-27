@@ -1,0 +1,14 @@
+diff --git a/tests/test_truncate.py b/tests/test_truncate.py
+new file mode 100644
+--- /dev/null
++++ b/tests/test_truncate.py
+@@ -0,0 +1,9 @@
++from app.text import truncate
++
++
++def test_truncate_keeps_short_text():
++    assert truncate("hello", 10) == "hello"
++
++
++def test_truncate_adds_ellipsis():
++    assert truncate("hello world", 8) == "hello..."

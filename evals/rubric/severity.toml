@@ -1,0 +1,35 @@
+# Severity levels used by the dataset labels and by reviewers.
+# Severity is about impact on the product, not about how hard the bug was to spot.
+
+[high]
+meaning = "Clearly breaks a business outcome, security, or data integrity."
+examples = [
+  "money moved or billed incorrectly",
+  "authentication or authorization bypass",
+  "injection, secret exposure",
+  "lost, corrupted or wrongly updated records",
+  "a crash on the main path",
+]
+
+[medium]
+meaning = "Limited functional impact: wrong in some cases, or a failure with a workaround."
+examples = [
+  "an edge case returns the wrong result",
+  "a resource leak that bites under load",
+  "an error is hidden from the caller",
+]
+
+[low]
+meaning = "A maintainability improvement backed by concrete evidence."
+examples = [
+  "dead code left behind by the change",
+  "a duplicated block that already diverged",
+]
+
+[not_a_defect]
+meaning = "Never reported, never labelled."
+examples = [
+  "formatting and naming preferences",
+  "requests for comments or docs",
+  "advice with no concrete failure",
+]

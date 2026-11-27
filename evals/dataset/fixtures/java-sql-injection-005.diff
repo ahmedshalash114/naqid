@@ -1,0 +1,13 @@
+diff --git a/src/main/java/com/acme/patients/PatientDao.java b/src/main/java/com/acme/patients/PatientDao.java
+--- a/src/main/java/com/acme/patients/PatientDao.java
++++ b/src/main/java/com/acme/patients/PatientDao.java
+@@ -33,4 +33,9 @@
+     public Patient findById(long id) {
+         return jdbcTemplate.queryForObject("SELECT id, first_name, last_name FROM patients WHERE id = ?", patientRowMapper, id);
+     }
++
++    public List<Patient> findByLastName(String lastName) {
++        String sql = "SELECT id, first_name, last_name FROM patients WHERE last_name = '" + lastName + "'";
++        return jdbcTemplate.query(sql, patientRowMapper);
++    }
+ }

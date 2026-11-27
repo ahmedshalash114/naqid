@@ -1,0 +1,12 @@
+diff --git a/reports/claim_totals.sql b/reports/claim_totals.sql
+--- a/reports/claim_totals.sql
++++ b/reports/claim_totals.sql
+@@ -1,5 +1,7 @@
+ SELECT c.id,
+-       SUM(ch.amount) AS total_charges
++       SUM(ch.amount) AS total_charges,
++       COUNT(n.id) AS note_count
+ FROM claims c
+ JOIN charges ch ON ch.claim_id = c.id
++LEFT JOIN claim_notes n ON n.claim_id = c.id
+ GROUP BY c.id;

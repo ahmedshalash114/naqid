@@ -1,0 +1,18 @@
+diff --git a/internal/shards/count.go b/internal/shards/count.go
+--- a/internal/shards/count.go
++++ b/internal/shards/count.go
+@@ -8,7 +8,13 @@
+ func CountAll(shards []Shard) int {
+ 	total := 0
++	var wg sync.WaitGroup
+ 	for _, s := range shards {
+-		total += s.Count()
++		wg.Add(1)
++		go func(s Shard) {
++			defer wg.Done()
++			total += s.Count()
++		}(s)
+ 	}
++	wg.Wait()
+ 	return total
+ }

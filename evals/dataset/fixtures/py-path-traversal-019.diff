@@ -1,0 +1,12 @@
+diff --git a/app/web/attachments.py b/app/web/attachments.py
+--- a/app/web/attachments.py
++++ b/app/web/attachments.py
+@@ -9,3 +9,8 @@
+ UPLOAD_DIR = "/var/app/uploads"
+ 
+ 
++@app.route("/attachments/<path:name>")
++def download(name):
++    path = os.path.join(UPLOAD_DIR, name)
++    with open(path, "rb") as fh:
++        return fh.read()

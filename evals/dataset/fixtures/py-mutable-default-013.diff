@@ -1,0 +1,12 @@
+diff --git a/app/orders/tags.py b/app/orders/tags.py
+--- a/app/orders/tags.py
++++ b/app/orders/tags.py
+@@ -8,2 +8,8 @@
+ def normalize(tag):
+     return tag.strip().lower()
++
++
++def add_tag(line, tag, tags=[]):
++    tags.append(normalize(tag))
++    line["tags"] = tags
++    return line

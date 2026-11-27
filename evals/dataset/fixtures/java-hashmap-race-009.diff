@@ -1,0 +1,17 @@
+diff --git a/src/main/java/com/acme/fx/RateCache.java b/src/main/java/com/acme/fx/RateCache.java
+--- a/src/main/java/com/acme/fx/RateCache.java
++++ b/src/main/java/com/acme/fx/RateCache.java
+@@ -9,8 +9,11 @@
+ @Service
+ public class RateCache {
+ 
+-    private final Map<String, BigDecimal> rates = new ConcurrentHashMap<>();
++    private final Map<String, BigDecimal> rates = new HashMap<>();
+ 
+     public BigDecimal rate(String currency) {
+-        return rates.computeIfAbsent(currency, rateClient::fetch);
++        if (!rates.containsKey(currency)) {
++            rates.put(currency, rateClient.fetch(currency));
++        }
++        return rates.get(currency);
+     }

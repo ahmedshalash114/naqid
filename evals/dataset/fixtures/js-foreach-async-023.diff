@@ -1,0 +1,14 @@
+diff --git a/src/import/importRows.js b/src/import/importRows.js
+--- a/src/import/importRows.js
++++ b/src/import/importRows.js
+@@ -3,8 +3,8 @@
+ async function importRows(rows, db) {
+   let saved = 0;
+-  for (const row of rows) {
++  rows.forEach(async (row) => {
+     await db.insert(row);
+     saved += 1;
+-  }
++  });
+   return saved;
+ }

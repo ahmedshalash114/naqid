@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "naqid"
+version = "0.1.0"
+description = "Eval-first, model-agnostic AI code review for pull requests. Runs on local LLMs or frontier models."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "Apache-2.0" }
+authors = [{ name = "Ahmed Shalash" }]
+keywords = ["code-review", "pull-request", "llm", "evals", "ollama", "ai-agent"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Software Development :: Quality Assurance",
+]
+# Zero runtime dependencies on purpose: naqid talks to every provider over
+# plain HTTPS with the standard library, so it installs anywhere Python does.
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/ahmedshalash114/naqid"
+Issues = "https://github.com/ahmedshalash114/naqid/issues"
+
+[project.scripts]
+naqid = "naqid.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

@@ -1,0 +1,11 @@
+diff --git a/app/reports/orders.py b/app/reports/orders.py
+--- a/app/reports/orders.py
++++ b/app/reports/orders.py
+@@ -4,2 +4,7 @@
+ def order_count(conn):
+     return conn.execute("SELECT COUNT(*) FROM orders").fetchone()[0]
++
++
++def orders_for(conn, email):
++    query = f"SELECT id, total FROM orders WHERE customer_email = '{email}'"
++    return conn.execute(query).fetchall()

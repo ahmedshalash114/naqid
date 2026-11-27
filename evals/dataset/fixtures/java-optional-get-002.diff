@@ -1,0 +1,10 @@
+diff --git a/src/main/java/com/acme/patients/PatientController.java b/src/main/java/com/acme/patients/PatientController.java
+--- a/src/main/java/com/acme/patients/PatientController.java
++++ b/src/main/java/com/acme/patients/PatientController.java
+@@ -27,4 +27,5 @@
+     @GetMapping("/patients/{id}")
+     public ResponseEntity<PatientDto> getPatient(@PathVariable Long id) {
+-        return ResponseEntity.ok(patientService.load(id));
++        Patient patient = patientRepository.findById(id).get();
++        return ResponseEntity.ok(PatientDto.from(patient));
+     }

@@ -1,0 +1,10 @@
+diff --git a/app/auth/tokens.py b/app/auth/tokens.py
+--- a/app/auth/tokens.py
++++ b/app/auth/tokens.py
+@@ -1,2 +1,5 @@
++from datetime import datetime
++
++
+ def is_expired(token):
+-    return False
++    return datetime.now() > token.expires_at

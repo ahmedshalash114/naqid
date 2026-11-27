@@ -1,0 +1,8 @@
+diff --git a/src/main/kotlin/com/acme/upload/Progress.kt b/src/main/kotlin/com/acme/upload/Progress.kt
+--- a/src/main/kotlin/com/acme/upload/Progress.kt
++++ b/src/main/kotlin/com/acme/upload/Progress.kt
+@@ -5,3 +5,3 @@
+ fun progressPercent(uploadedBytes: Long, totalBytes: Long): Int {
+-    return 0
++    return (uploadedBytes / totalBytes * 100).toInt()
+ }

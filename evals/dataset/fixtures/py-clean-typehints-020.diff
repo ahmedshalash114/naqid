@@ -1,0 +1,9 @@
+diff --git a/app/text.py b/app/text.py
+--- a/app/text.py
++++ b/app/text.py
+@@ -4,3 +4,4 @@
+-def slugify(title):
++def slugify(title: str) -> str:
++    """Return a lowercase, dash-separated slug for a title."""
+     cleaned = re.sub(r"[^a-zA-Z0-9]+", "-", title)
+     return cleaned.strip("-").lower()

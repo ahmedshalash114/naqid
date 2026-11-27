@@ -1,0 +1,12 @@
+diff --git a/internal/users/repo.go b/internal/users/repo.go
+--- a/internal/users/repo.go
++++ b/internal/users/repo.go
+@@ -20,7 +20,7 @@
+ func (r *Repo) Find(id int64) (*User, error) {
+ 	u, err := r.query(id)
+ 	if err != nil {
+-		return nil, err
++		return nil, fmt.Errorf("find user %d: %w", id, err)
+ 	}
+ 	return u, nil
+ }

@@ -1,0 +1,16 @@
+diff --git a/internal/blog/index.go b/internal/blog/index.go
+new file mode 100644
+--- /dev/null
++++ b/internal/blog/index.go
+@@ -0,0 +1,11 @@
++package blog
++
++func BuildIndex(posts []Post) map[string][]int {
++	var index map[string][]int
++	for _, p := range posts {
++		for _, tag := range p.Tags {
++			index[tag] = append(index[tag], p.ID)
++		}
++	}
++	return index
++}

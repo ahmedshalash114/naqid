@@ -1,0 +1,16 @@
+diff --git a/src/main/java/com/acme/reports/CsvExporter.java b/src/main/java/com/acme/reports/CsvExporter.java
+--- a/src/main/java/com/acme/reports/CsvExporter.java
++++ b/src/main/java/com/acme/reports/CsvExporter.java
+@@ -15,8 +15,7 @@
+     public void export(List<Row> rows, Path target) throws IOException {
+-        try (BufferedWriter writer = Files.newBufferedWriter(target)) {
+-            for (Row row : rows) {
+-                writer.write(row.toCsv());
+-                writer.newLine();
+-            }
++        BufferedWriter writer = Files.newBufferedWriter(target);
++        for (Row row : rows) {
++            writer.write(row.toCsv());
++            writer.newLine();
+         }
+     }

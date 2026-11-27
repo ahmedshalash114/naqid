@@ -1,0 +1,23 @@
+diff --git a/src/main/java/com/acme/orders/OrderService.java b/src/main/java/com/acme/orders/OrderService.java
+--- a/src/main/java/com/acme/orders/OrderService.java
++++ b/src/main/java/com/acme/orders/OrderService.java
+@@ -24,9 +24,13 @@
+     public void submit(Order order) {
+-        if (order.getItems().isEmpty()) {
+-            throw new ValidationException("Order has no items");
+-        }
+-        if (order.getCustomerId() == null) {
+-            throw new ValidationException("Order has no customer");
+-        }
++        validate(order);
+         orderRepository.save(order);
+     }
++
++    private void validate(Order order) {
++        if (order.getItems().isEmpty()) {
++            throw new ValidationException("Order has no items");
++        }
++        if (order.getCustomerId() == null) {
++            throw new ValidationException("Order has no customer");
++        }
++    }

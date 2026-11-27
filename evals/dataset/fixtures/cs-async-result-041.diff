@@ -1,0 +1,10 @@
+diff --git a/Controllers/EligibilityController.cs b/Controllers/EligibilityController.cs
+--- a/Controllers/EligibilityController.cs
++++ b/Controllers/EligibilityController.cs
+@@ -22,4 +22,5 @@
+         public ActionResult Check(int patientId)
+         {
+-            return View("Pending");
++            var result = _eligibilityClient.CheckAsync(patientId).Result;
++            return View(result);
+         }

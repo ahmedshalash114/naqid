@@ -1,0 +1,8 @@
+diff --git a/src/main/java/com/acme/bank/AccountPolicy.java b/src/main/java/com/acme/bank/AccountPolicy.java
+--- a/src/main/java/com/acme/bank/AccountPolicy.java
++++ b/src/main/java/com/acme/bank/AccountPolicy.java
+@@ -21,3 +21,3 @@
+     public boolean canClose(Account account) {
+-        return account.getBalance().signum() == 0;
++        return account.getBalance().equals(BigDecimal.ZERO);
+     }

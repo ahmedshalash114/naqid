@@ -1,0 +1,21 @@
+diff --git a/src/main/java/com/acme/bank/TransferService.java b/src/main/java/com/acme/bank/TransferService.java
+--- a/src/main/java/com/acme/bank/TransferService.java
++++ b/src/main/java/com/acme/bank/TransferService.java
+@@ -12,15 +12,16 @@
+ @Service
+ @RequiredArgsConstructor
+ public class TransferService {
+ 
+     private final AccountRepository accounts;
++    private final AuditLog auditLog;
+ 
+-    @Transactional
+     public void transfer(Long fromId, Long toId, BigDecimal amount) {
+         Account from = accounts.findById(fromId).orElseThrow();
+         Account to = accounts.findById(toId).orElseThrow();
+         from.debit(amount);
+         accounts.save(from);
++        auditLog.record(fromId, toId, amount);
+         to.credit(amount);
+         accounts.save(to);
+     }

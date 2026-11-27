@@ -1,0 +1,8 @@
+diff --git a/src/catalog/prices.js b/src/catalog/prices.js
+--- a/src/catalog/prices.js
++++ b/src/catalog/prices.js
+@@ -2,3 +2,3 @@
+ function sortedPrices(products) {
+-  return products.map((p) => p.price);
++  return products.map((p) => p.price).sort();
+ }

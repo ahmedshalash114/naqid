@@ -1,0 +1,33 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.9", "3.11", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m pip install -e .
+      - name: Unit tests (no network, no model)
+        run: python -m unittest discover -s tests
+      - name: Dataset is valid and the held-out split is frozen
+        run: naqid eval validate
+      - name: Published baseline re-scores from its cassette
+        run: |
+          naqid eval run --split test --model ollama/qwen3.5:4b --reasoning off \
+            --cassette evals/reports/cassettes/qwen3.5-4b.jsonl --llm-mode replay \
+            --out "$RUNNER_TEMP/replay" --name replay
+          python tests/check_replay.py "$RUNNER_TEMP/replay/replay.json" evals/reports/v0.1.0-qwen3.5-4b-test.json

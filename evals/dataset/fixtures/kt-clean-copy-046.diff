@@ -1,0 +1,10 @@
+diff --git a/src/main/kotlin/com/acme/customers/Address.kt b/src/main/kotlin/com/acme/customers/Address.kt
+--- a/src/main/kotlin/com/acme/customers/Address.kt
++++ b/src/main/kotlin/com/acme/customers/Address.kt
+@@ -3,5 +3,5 @@
+ data class Address(val street: String, val city: String, val zip: String, val country: String)
+ 
+ fun withCity(address: Address, city: String): Address {
+-    return Address(address.street, city, address.zip, address.country)
++    return address.copy(city = city)
+ }
